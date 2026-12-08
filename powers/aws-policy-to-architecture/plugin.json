@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aws-policy-to-architecture",
+  "version": "1.0.0",
+  "description": "政策・審議会資料から課題を抽出し、AWS ソリューション一覧と draw.io 構成図（日本語ラベル）を作る。作図ステアリング、検証・PNG 出力スクリプト、AWS Knowledge MCP を含む。",
+  "author": { "name": "daichiasada" },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/daichiasada/2040-broadcaster",
+  "keywords": ["aws", "architecture", "diagram", "drawio", "構成図", "ソリューション", "政策資料", "放送"]
+}
