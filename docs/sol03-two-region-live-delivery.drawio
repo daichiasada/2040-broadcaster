@@ -1,0 +1,183 @@
+<mxfile host="Electron" version="29.6.1">
+  <diagram name="sol03-two-region-live-delivery" id="sol03-two-region-live-delivery">
+    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1190" pageHeight="908" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title-group" value="" style="group;fontFamily=Helvetica;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="50" y="30" width="760" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="title-text" value="災害時 BCP - 東京・大阪の配信系統" style="text;html=1;resizable=1;points=[];autosize=1;align=left;verticalAlign=top;spacingTop=-4;fontSize=30;fontStyle=1;fontFamily=Helvetica;whiteSpace=nowrap;" parent="title-group" vertex="1">
+          <mxGeometry x="0" y="0" width="760" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle-text" value="局舎が被災しても、副系のリージョンから配信を続ける" style="text;html=1;resizable=0;points=[];autosize=1;align=left;verticalAlign=top;spacingTop=-4;fontSize=16;fontFamily=Helvetica;whiteSpace=nowrap;" parent="title-group" vertex="1">
+          <mxGeometry x="5" y="46" width="755" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="title-separator" value="" style="line;strokeWidth=2;html=1;fontSize=14;strokeColor=#FF9900;fontFamily=Helvetica;" parent="title-group" vertex="1">
+          <mxGeometry x="5" y="84" width="755" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#F5F5F5,#29393B);strokeColor=#666666;strokeWidth=1;fontFamily=Helvetica;arcSize=6;" parent="1" vertex="1">
+          <mxGeometry x="840" y="30" width="380" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" value="凡例" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="852" y="34" width="100" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-line-solid" value="" style="endArrow=block;html=1;rounded=0;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="854" y="74" as="sourcePoint" />
+            <mxPoint x="914" y="74" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-text-solid" value="実線: 主系の映像" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;whiteSpace=nowrap;" parent="1" vertex="1">
+          <mxGeometry x="926" y="64" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-line-dashed" value="" style="endArrow=block;html=1;rounded=0;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;dashed=1;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="854" y="98" as="sourcePoint" />
+            <mxPoint x="914" y="98" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-text-dashed" value="破線: 副系（待機）の映像" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;whiteSpace=nowrap;" parent="1" vertex="1">
+          <mxGeometry x="926" y="88" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-line-dotted" value="" style="endArrow=block;html=1;rounded=0;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;dashed=1;dashPattern=1 3;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="854" y="122" as="sourcePoint" />
+            <mxPoint x="914" y="122" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-text-dotted" value="点線: 切替の制御" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;whiteSpace=nowrap;" parent="1" vertex="1">
+          <mxGeometry x="926" y="112" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="aws-cloud" value="AWS Cloud" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=14;fontStyle=1;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud;strokeColor=#232F3E;fillColor=light-dark(#232F3E0D,#232F3E0D);fillStyle=auto;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="218" y="150" width="720" height="568" as="geometry" />
+        </mxCell>
+        <mxCell id="office-group" value="Office" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=14;fontStyle=1;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_corporate_data_center;strokeColor=#7D8998;fillColor=light-dark(#7D89980D,#7D89980D);fillStyle=auto;verticalAlign=top;align=left;spacingLeft=30;fontColor=#5A6C86;dashed=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="50" y="150" width="138" height="568" as="geometry" />
+        </mxCell>
+        <mxCell id="region-osaka" value="Region: 大阪（副系）" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=14;fontStyle=1;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=light-dark(#0C7B7D0D,#0C7B7D0D);fillStyle=auto;verticalAlign=top;align=left;spacingLeft=30;fontColor=#00A4A6;dashed=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;fontFamily=Helvetica;" parent="aws-cloud" vertex="1">
+          <mxGeometry x="25" y="398" width="490" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="region-tokyo" value="Region: 東京（主系）" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=14;fontStyle=1;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=light-dark(#0C7B7D0D,#0C7B7D0D);fillStyle=auto;verticalAlign=top;align=left;spacingLeft=30;fontColor=#00A4A6;dashed=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;fontFamily=Helvetica;" parent="aws-cloud" vertex="1">
+          <mxGeometry x="25" y="158" width="490" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="station" value="局舎&lt;div&gt;&lt;i&gt;演奏所・報道フロア&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#232F3D;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.servers;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="office-group" vertex="1">
+          <mxGeometry x="45" y="200" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="mc-tokyo" value="MediaConnect&lt;div&gt;&lt;i&gt;主系&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#ED7100;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elemental_mediaconnect;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="aws-cloud" vertex="1">
+          <mxGeometry x="66" y="200" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ml-tokyo" value="MediaLive&lt;div&gt;&lt;i&gt;符号化&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#ED7100;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elemental_medialive;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="aws-cloud" vertex="1">
+          <mxGeometry x="246" y="200" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="mp-tokyo" value="MediaPackage&lt;div&gt;&lt;i&gt;配信形式への変換&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#ED7100;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elemental_mediapackage;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="aws-cloud" vertex="1">
+          <mxGeometry x="426" y="200" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="mc-osaka" value="MediaConnect&lt;div&gt;&lt;i&gt;副系&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#ED7100;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elemental_mediaconnect;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="aws-cloud" vertex="1">
+          <mxGeometry x="66" y="440" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ml-osaka" value="MediaLive&lt;div&gt;&lt;i&gt;符号化&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#ED7100;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elemental_medialive;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="aws-cloud" vertex="1">
+          <mxGeometry x="246" y="440" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="mp-osaka" value="MediaPackage&lt;div&gt;&lt;i&gt;配信形式への変換&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#ED7100;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elemental_mediapackage;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="aws-cloud" vertex="1">
+          <mxGeometry x="426" y="440" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="arc" value="Recovery Controller&lt;div&gt;&lt;i&gt;リージョン切替&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#8C4FFF;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.application_recovery_controller;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="aws-cloud" vertex="1">
+          <mxGeometry x="426" y="44" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudfront" value="CloudFront&lt;div&gt;&lt;i&gt;オリジン切替&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#8C4FFF;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudfront;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="aws-cloud" vertex="1">
+          <mxGeometry x="606" y="200" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="viewers" value="視聴者&lt;div&gt;&lt;i&gt;アプリ・コネクテッドTV&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#232F3D;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.mobile_client;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="1004" y="350" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-station-to-mc-tokyo" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="station" target="mc-tokyo" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-station-to-mc-tokyo-label" value="SRT（主系）" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;labelBackgroundColor=default;whiteSpace=nowrap;" connectable="0" vertex="1" parent="edge-station-to-mc-tokyo">
+          <mxGeometry relative="1" x="0" y="0" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-station-to-mc-osaka" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;dashed=1;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="station" target="mc-osaka" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-station-to-mc-osaka-label" value="SRT（副系）" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;labelBackgroundColor=default;whiteSpace=nowrap;" connectable="0" vertex="1" parent="edge-station-to-mc-osaka">
+          <mxGeometry relative="1" x="0" y="0" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-mc-tokyo-to-ml-tokyo" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="mc-tokyo" target="ml-tokyo" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-mc-tokyo-to-ml-tokyo-label" value="SRT" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;labelBackgroundColor=default;whiteSpace=nowrap;" connectable="0" vertex="1" parent="edge-mc-tokyo-to-ml-tokyo">
+          <mxGeometry relative="1" x="0" y="0" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-ml-tokyo-to-mp-tokyo" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="ml-tokyo" target="mp-tokyo" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-ml-tokyo-to-mp-tokyo-label" value="符号化映像" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;labelBackgroundColor=default;whiteSpace=nowrap;" connectable="0" vertex="1" parent="edge-ml-tokyo-to-mp-tokyo">
+          <mxGeometry relative="1" x="0" y="0" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-mc-osaka-to-ml-osaka" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="mc-osaka" target="ml-osaka" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-mc-osaka-to-ml-osaka-label" value="SRT" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;labelBackgroundColor=default;whiteSpace=nowrap;" connectable="0" vertex="1" parent="edge-mc-osaka-to-ml-osaka">
+          <mxGeometry relative="1" x="0" y="0" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-ml-osaka-to-mp-osaka" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="ml-osaka" target="mp-osaka" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-ml-osaka-to-mp-osaka-label" value="符号化映像" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;labelBackgroundColor=default;whiteSpace=nowrap;" connectable="0" vertex="1" parent="edge-ml-osaka-to-mp-osaka">
+          <mxGeometry relative="1" x="0" y="0" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-mp-tokyo-to-cloudfront" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="mp-tokyo" target="cloudfront" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-mp-tokyo-to-cloudfront-label" value="HLS / DASH" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;labelBackgroundColor=default;whiteSpace=nowrap;" connectable="0" vertex="1" parent="edge-mp-tokyo-to-cloudfront">
+          <mxGeometry relative="1" x="0" y="0" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-mp-osaka-to-cloudfront" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" parent="1" source="mp-osaka" target="cloudfront" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-mp-osaka-to-cloudfront-label" value="副系オリジン" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;labelBackgroundColor=default;whiteSpace=nowrap;" connectable="0" vertex="1" parent="edge-mp-osaka-to-cloudfront">
+          <mxGeometry relative="1" x="0" y="0" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-arc-to-cloudfront" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;dashed=1;dashPattern=1 3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" parent="1" source="arc" target="cloudfront" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-arc-to-cloudfront-label" value="切替の指示" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;labelBackgroundColor=default;whiteSpace=nowrap;" connectable="0" vertex="1" parent="edge-arc-to-cloudfront">
+          <mxGeometry relative="1" x="0" y="0" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-cloudfront-to-viewers" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="cloudfront" target="viewers" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-cloudfront-to-viewers-label" value="HTTPS" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;labelBackgroundColor=default;whiteSpace=nowrap;" connectable="0" vertex="1" parent="edge-cloudfront-to-viewers">
+          <mxGeometry relative="1" x="0" y="0" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="notes-separator" value="" style="line;strokeWidth=1;html=1;strokeColor=#CCCCCC;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="50" y="748" width="1062" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="notes-text" value="目的: 局舎や東京リージョンが使えない場合でも、ネット配信と送出を止めない。&lt;br&gt;設計判断: 副系は常時待機にして、切替の判断と実行を Recovery Controller に集約する。大阪では使えないサービスがあるため、災害情報の自動化は別図で扱う。&lt;br&gt;対応: SOL-03（課題 J-1, A-1） / 更新: 2026-12-08" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="50" y="760" width="1062" height="58" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

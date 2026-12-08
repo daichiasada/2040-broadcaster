@@ -15,7 +15,7 @@
 | Skill | aws-media-services | AWS（Agent Toolkit for AWS） | MediaConnect・MediaLive・MediaPackage・MediaTailor の設計ルール | — | 採用（Knowledge MCP から取得） |
 | Skill | aws-well-architected-review | AWS（Agent Toolkit for AWS） | 設計レビューの観点 | — | 採用（同上） |
 | Skill | waf（AI クローラー対応の手順を含む） | AWS（Agent Toolkit for AWS） | AI ボットの扱い | — | 採用（同上） |
-| Skill | aws-architecture-diagram | AWS（[awslabs/agent-plugins](https://github.com/awslabs/agent-plugins) の deploy-on-aws） | draw.io 形式の構成図 | — | 導入済み（`.kiro/skills/aws-architecture-diagram/`。出所と変更点は同フォルダの `UPSTREAM.md`） |
+| Skill | aws-architecture-diagram | AWS（[awslabs/agent-plugins](https://github.com/awslabs/agent-plugins) の deploy-on-aws） | draw.io 形式の構成図 | — | 導入済みで、構成図 23 枚の作成に使用（`.kiro/skills/aws-architecture-diagram/`。出所と変更点は同フォルダの `UPSTREAM.md`。作図ルールは `.kiro/steering/drawio-aws-architecture.md`） |
 | Power | AWS Core | AWS（[kiro.dev/powers](https://kiro.dev/powers/)） | AWS MCP Server とスキル一式 | AWS 認証情報 | 構築段階で導入 |
 | Power | cloud-architect | Kiro 公式リポジトリ（[kirodotdev/powers](https://github.com/kirodotdev/powers)） | Pricing・Knowledge・API の MCP を束ねた設計支援 | AWS 認証情報 | 見積もり・CDK 作成の段階で導入 |
 | Power | AWS Security Analyzer | kiro.dev/powers | 構築後のセキュリティ点検 | AWS 認証情報 | 構築後に導入 |
@@ -70,7 +70,7 @@ Kiro の設定（このリポジトリの `.kiro/settings/mcp.json` に記載済
 ### AWS Diagram MCP Server（採用しない）
 
 - 2026年3月に非推奨になり、awslabs/mcp から削除されました。移行先は「図のエージェントスキル」です（[非推奨サーバーの一覧](https://github.com/awslabs/mcp/discussions/2615)、[移行ガイド](https://github.com/awslabs/mcp/blob/main/docs/migration-diagram.md)）。
-- 移行ガイドの方式は、エージェントが Python の `diagrams` で図のスクリプトを書き、シェルで実行するものです。このリポジトリのスキル `aws-diagrams-ja` はこの方式に、日本語フォントと AWS 公式アイコン（2026-07-31 版）の取得を加えたものです。
+- 移行ガイドの方式は、エージェントが Python の `diagrams` で図のスクリプトを書き、シェルで実行するものです。このリポジトリのスキル `aws-diagrams-ja`（PNG 版。現在の構成図は draw.io 形式に作り直したため、使っていません）はこの方式に、日本語フォントと AWS 公式アイコン（2026-07-31 版）の取得を加えたものです。
 - 編集できる draw.io 形式が必要な場合は、AWS 公式の `aws-architecture-diagram` スキル（awslabs/agent-plugins の deploy-on-aws プラグイン）か、JGraph 公式の draw.io MCP を使います。
 
 ## Kiro Powers

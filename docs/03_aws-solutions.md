@@ -14,20 +14,20 @@
 
 | ID | ソリューション | 主に対応する課題 | 中核の AWS サービス | 着手目安 | 構成図 |
 |---|---|---|---|---|---|
-| SOL-01 | 共同利用型クラウドマスター | C-1, C-2, C-3, A-1, L-1, D-2 | MediaConnect（Router）、EC2（パートナー送出ソフト）、Direct Connect、MediaLive Anywhere、MediaConnect Gateway | 段階2〜3 | [01](../diagrams/out/01_cloud_master.png) |
-| SOL-02 | 映像素材の共有基盤（系列・NHK・新聞社、ヘリ映像） | I-5, I-7, J-1, L-1 | MediaConnect エンタイトルメント、Router エンドポイント共有（RAM）、S3 | 段階1 | [01](../diagrams/out/01_cloud_master.png) |
-| SOL-03 | 災害時 BCP（東京・大阪）と災害情報の自動化 | J-1, J-3, A-1 | MediaConnect/MediaLive/MediaPackage（2リージョン）、Route 53・ARC、EventBridge、Lambda、Bedrock、Translate、Polly、Step Functions | 段階1〜2 | [02](../diagrams/out/02_bcp_disaster_radio.png) |
-| SOL-04 | ブロードバンド代替配信（家庭直接・共聴の受信点IP化） | A-3, A-2, B-1, B-2 | MediaLive、MediaPackage v2、CloudFront、Cognito、DynamoDB、MediaConnect | 段階2〜3 | [03](../diagrams/out/03_broadband_substitution.png) |
-| SOL-05 | 中継局・共聴施設の遠隔監視と、廃局・リパック判断のデータ基盤 | A-1〜A-5, B-1, L-2, D-2 | IoT Core、IoT Greengrass、IoT SiteWise、Managed Grafana、SageMaker AI、S3、Glue、Athena、AWS Quick、Location Service、Batch | 段階1 | [04](../diagrams/out/04_relay_monitoring_planning.png) |
-| SOL-06 | ラジオの IP 配信補完 | K-1, K-2, J-1 | MediaConnect、MediaLive（音声のみの HLS）、MediaPackage v2、CloudFront、Polly | 段階2 | [02](../diagrams/out/02_bcp_disaster_radio.png) |
-| SOL-07 | 全番組の同時・見逃し配信基盤（報道から先行） | E-1, E-4, E-6, J-1, J-2 | MediaConnect、MediaLive、MediaPackage v2、MediaTailor、MediaConvert、CloudFront、Transcribe | 段階1〜3 | [05](../diagrams/out/05_simulcast_vod_rights.png) |
-| SOL-08 | 権利情報の共通管理と配信可否の自動制御 | E-2, H-3, E-3 | DynamoDB、Bedrock Data Automation、EventBridge Scheduler、Step Functions、MediaLive スケジュール | 段階2 | [05](../diagrams/out/05_simulcast_vod_rights.png) |
-| SOL-09 | レコメンドと公共性コンテンツの優先表示（災害モード） | G-1, F-4, E-4, J-1 | Personalize（プロモーション）、AppConfig、EventBridge、API Gateway | 段階2 | [06](../diagrams/out/06_viewing_data.png) |
-| SOL-10 | 視聴データの共同利活用基盤 | F-1, F-2, F-3, F-4, E-3 | Kinesis、Data Firehose、S3、Lake Formation、Macie、Clean Rooms、Redshift Serverless、AWS Quick、Data Exchange | 段階1 | [06](../diagrams/out/06_viewing_data.png) |
-| SOL-11 | 違法アップロードの検知と電子透かし | H-1, H-3 | S3 Vectors、Bedrock（埋め込みモデル）、Batch/Lambda、Step Functions、S3 Object Lock、AWS Quick、MediaConvert（NexGuard） | 段階1 | [07](../diagrams/out/07_content_protection.png) |
-| SOL-12 | AI クローラー対策と対価還元 | H-2, I-1 | AWS WAF Bot Control（AI アクティビティ、AI トラフィック課金）、CloudFront、Data Exchange | 段階1 | [07](../diagrams/out/07_content_protection.png) |
-| SOL-13 | 地域ニュース・アーカイブの AI 活用と制作効率化 | I-1〜I-4, I-6, E-5, E-6, J-2, D-2 | S3・S3 Glacier、Transcribe、Bedrock（Knowledge Bases・Guardrails・Data Automation）、AgentCore、Step Functions、Athena、AWS Quick、MediaConvert、MediaTailor チャネルアセンブリ | 段階2 | [08](../diagrams/out/08_newsroom_archive_ai.png) |
-| SOL-14 | 共同利用基盤のセキュリティ・ガバナンス・運用自動化 | D-1, D-2, L-1, A-5 | Control Tower、Organizations、IAM Identity Center、GuardDuty、Inspector、Security Hub、Security Lake、AWS Continuum、Backup、DevOps Agent、Billing Conductor | 段階1 | [09](../diagrams/out/09_security_operations.png) |
+| SOL-01 | 共同利用型クラウドマスター | C-1, C-2, C-3, A-1, L-1, D-2 | MediaConnect（Router）、EC2（パートナー送出ソフト）、Direct Connect、MediaLive Anywhere、MediaConnect Gateway | 段階2〜3 | [cloud-master-switching](04_architecture.md#sol01-cloud-master-switching) |
+| SOL-02 | 映像素材の共有基盤（系列・NHK・新聞社、ヘリ映像） | I-5, I-7, J-1, L-1 | MediaConnect エンタイトルメント、Router エンドポイント共有（RAM）、S3 | 段階1 | [material-sharing](04_architecture.md#sol02-material-sharing) |
+| SOL-03 | 災害時 BCP（東京・大阪）と災害情報の自動化 | J-1, J-3, A-1 | MediaConnect/MediaLive/MediaPackage（2リージョン）、Route 53・ARC、EventBridge、Lambda、Bedrock、Translate、Polly、Step Functions | 段階1〜2 | [two-region-live-delivery](04_architecture.md#sol03-two-region-live-delivery)<br>[disaster-info-automation](04_architecture.md#sol03-disaster-info-automation) |
+| SOL-04 | ブロードバンド代替配信（家庭直接・共聴の受信点IP化） | A-3, A-2, B-1, B-2 | MediaLive、MediaPackage v2、CloudFront、Cognito、DynamoDB、MediaConnect | 段階2〜3 | [broadband-home-delivery](04_architecture.md#sol04-broadband-home-delivery)<br>[community-antenna-ip](04_architecture.md#sol04-community-antenna-ip) |
+| SOL-05 | 中継局・共聴施設の遠隔監視と、廃局・リパック判断のデータ基盤 | A-1〜A-5, B-1, L-2, D-2 | IoT Core、IoT Greengrass、IoT SiteWise、Managed Grafana、SageMaker AI、S3、Glue、Athena、AWS Quick、Location Service、Batch | 段階1 | [relay-monitoring](04_architecture.md#sol05-relay-monitoring)<br>[abolition-planning-data](04_architecture.md#sol05-abolition-planning-data) |
+| SOL-06 | ラジオの IP 配信補完 | K-1, K-2, J-1 | MediaConnect、MediaLive（音声のみの HLS）、MediaPackage v2、CloudFront、Polly | 段階2 | [radio-ip-streaming](04_architecture.md#sol06-radio-ip-streaming) |
+| SOL-07 | 全番組の同時・見逃し配信基盤（報道から先行） | E-1, E-4, E-6, J-1, J-2 | MediaConnect、MediaLive、MediaPackage v2、MediaTailor、MediaConvert、CloudFront、Transcribe | 段階1〜3 | [live-simulcast](04_architecture.md#sol07-live-simulcast)<br>[vod-catchup](04_architecture.md#sol07-vod-catchup) |
+| SOL-08 | 権利情報の共通管理と配信可否の自動制御 | E-2, H-3, E-3 | DynamoDB、Bedrock Data Automation、EventBridge Scheduler、Step Functions、MediaLive スケジュール | 段階2 | [rights-control](04_architecture.md#sol08-rights-control) |
+| SOL-09 | レコメンドと公共性コンテンツの優先表示（災害モード） | G-1, F-4, E-4, J-1 | Personalize（プロモーション）、AppConfig、EventBridge、API Gateway | 段階2 | [recommendation-priority](04_architecture.md#sol09-recommendation-priority) |
+| SOL-10 | 視聴データの共同利活用基盤 | F-1, F-2, F-3, F-4, E-3 | Kinesis、Data Firehose、S3、Lake Formation、Macie、Clean Rooms、Redshift Serverless、AWS Quick、Data Exchange | 段階1 | [viewing-data-collection](04_architecture.md#sol10-viewing-data-collection)<br>[clean-rooms-sharing](04_architecture.md#sol10-clean-rooms-sharing) |
+| SOL-11 | 違法アップロードの検知と電子透かし | H-1, H-3 | S3 Vectors、Bedrock（埋め込みモデル）、Batch/Lambda、Step Functions、S3 Object Lock、AWS Quick、MediaConvert（NexGuard） | 段階1 | [illegal-upload-detection](04_architecture.md#sol11-illegal-upload-detection) |
+| SOL-12 | AI クローラー対策と対価還元 | H-2, I-1 | AWS WAF Bot Control（AI アクティビティ、AI トラフィック課金）、CloudFront、Data Exchange | 段階1 | [ai-crawler-monetization](04_architecture.md#sol12-ai-crawler-monetization) |
+| SOL-13 | 地域ニュース・アーカイブの AI 活用と制作効率化 | I-1〜I-4, I-6, E-5, E-6, J-2, D-2 | S3・S3 Glacier、Transcribe、Bedrock（Knowledge Bases・Guardrails・Data Automation）、AgentCore、Step Functions、Athena、AWS Quick、MediaConvert、MediaTailor チャネルアセンブリ | 段階2 | [archive-ai-search](04_architecture.md#sol13-archive-ai-search)<br>[clip-distribution](04_architecture.md#sol13-clip-distribution) |
+| SOL-14 | 共同利用基盤のセキュリティ・ガバナンス・運用自動化 | D-1, D-2, L-1, A-5 | Control Tower、Organizations、IAM Identity Center、GuardDuty、Inspector、Security Hub、Security Lake、AWS Continuum、Backup、DevOps Agent、Billing Conductor | 段階1 | [access-governance](04_architecture.md#sol14-access-governance)<br>[detection-response](04_architecture.md#sol14-detection-response)<br>[ops-recovery](04_architecture.md#sol14-ops-recovery) |
 
 ## 着手の順序（2040年に向けた段階案）
 

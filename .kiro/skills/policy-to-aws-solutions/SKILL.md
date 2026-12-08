@@ -25,7 +25,7 @@ metadata:
 |---|---|---|
 | `<out>/02_issues.md` | 入力資料の一覧と課題一覧（ID・出典・種別・AWS で支援できる度合い）、対象外の事項 | `assets/issues-template.md` |
 | `<out>/03_aws-solutions.md` | ソリューション一覧、段階案、各ソリューションの詳細、課題との対応表、付録（リージョン・提供終了） | `assets/solutions-template.md` |
-| `<out>/04_architecture.md` と図 | 構成図と図ごとの説明 | スキル `aws-diagrams-ja` |
+| `<out>/04_architecture.md` と図（`.drawio` と PNG） | 構成図と図ごとの説明 | スキル `aws-architecture-diagram` とステアリング `drawio-aws-architecture` |
 | `<out>/validation.json` | 整合性チェックの結果 | `scripts/check_traceability.py` |
 
 ## 手順
@@ -71,7 +71,7 @@ metadata:
 
 ### 5. 構成図を描く
 
-スキル `aws-diagrams-ja` に従い、全体像1枚と、ソリューション（または関連する2〜3個）ごとに1枚描きます。`<out>/04_architecture.md` には図ごとに、番号付きの流れの説明と対応課題を書きます。
+ステアリング `.kiro/steering/drawio-aws-architecture.md` とスキル `aws-architecture-diagram` に従い、draw.io 形式で全体像1枚と、ソリューション（または関連する2〜3個）ごとに1枚描きます。図の定義は Python（`diagrams/specs/`）に書き、`diagrams/build.sh` で draw.io とプレビュー PNG を作ります（ステアリングの自動チェックつき）。`<out>/04_architecture.md` には図ごとに、番号付きの流れの説明と対応課題を書きます。
 
 ### 6. 整合性をチェックする
 

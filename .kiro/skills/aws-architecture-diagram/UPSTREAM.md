@@ -42,3 +42,10 @@ PNG・SVG・PDF への書き出しには draw.io デスクトップの CLI が�
 
 - `aws-diagrams-ja`：Python の `diagrams` で PNG を作るスキル。編集できない画像でよいとき、日本語ラベルの図を素早く作るときに使う。
 - `aws-architecture-diagram`（このスキル）：draw.io で編集できる `.drawio` を作る。公式アイコンのシェイプ名と配置ルールに沿って検証できる。
+
+## このリポジトリで追加したファイル
+
+- `scripts/gen/drawio_builder.py`: ステアリング（`.kiro/steering/drawio-aws-architecture.md`）に沿った配置で draw.io を生成するビルダー。アイコンはカテゴリのコンテナで囲まず、48x48 で直接配置する（上流スキルとの違い。ステアリングを優先）。
+- `scripts/gen/check_steering.py`: ステアリングの確認項目を自動で調べるチェッカー。
+- `scripts/render-drawio-png.mjs`: draw.io CLI が使えない環境向けの PNG 描画（Playwright と viewer.diagrams.net を使用）。
+- 使い方は `diagrams/build.sh` を参照。

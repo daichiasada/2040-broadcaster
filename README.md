@@ -11,8 +11,9 @@
 | [docs/01_mcp-powers-research.md](docs/01_mcp-powers-research.md) | 必要な MCP・Powers・Skills の調査結果（AWS 公式・公式ベンダーの GitHub とドキュメントによる） |
 | [docs/02_issues.md](docs/02_issues.md) | 資料から抽出した課題40件と、対象外とした制度事項9件（出典ページつき） |
 | [docs/03_aws-solutions.md](docs/03_aws-solutions.md) | AWS ソリューション14件の一覧・詳細・段階案・課題との対応表・リージョン別の提供状況 |
-| [docs/04_architecture.md](docs/04_architecture.md) | 構成図10枚と、図ごとの流れの説明 |
-| [diagrams/](diagrams/) | 構成図のソース（Python）と PNG |
+| [docs/04_architecture.md](docs/04_architecture.md) | 構成図23枚（draw.io）と、図ごとの流れの説明 |
+| [docs/*.drawio](docs/) / [docs/img/](docs/img/) | 構成図（draw.io）とプレビュー画像 |
+| [diagrams/](diagrams/) | 構成図のソース（Python）と生成スクリプト |
 
 読む順番：03 の一覧表 → 04 の全体像 → 関心のあるソリューションの詳細と図。
 
@@ -21,8 +22,9 @@
 | 種別 | パス | 内容 |
 |---|---|---|
 | Skill | [.kiro/skills/policy-to-aws-solutions/](.kiro/skills/policy-to-aws-solutions/SKILL.md) | 資料 → 課題一覧 → AWS ソリューション一覧・対応表。放送分野の対応表、提供終了サービスの確認手順、AWS Knowledge MCP の CLI、整合性チェックのスクリプトを同梱 |
-| Skill | [.kiro/skills/aws-diagrams-ja/](.kiro/skills/aws-diagrams-ja/SKILL.md) | 日本語ラベルの AWS 構成図（PNG）。環境構築・描画スクリプト、共通スタイル、テンプレート |
-| Skill | [.kiro/skills/aws-architecture-diagram/](.kiro/skills/aws-architecture-diagram/SKILL.md) | AWS Labs 公式スキルの取り込み（Apache-2.0）。公式アイコンのシェイプで編集できる draw.io（`.drawio`）を作り、検証・プレビュー URL を出す。出所と変更点は [UPSTREAM.md](.kiro/skills/aws-architecture-diagram/UPSTREAM.md) |
+| Skill | [.kiro/skills/aws-diagrams-ja/](.kiro/skills/aws-diagrams-ja/SKILL.md) | 日本語ラベルの AWS 構成図（PNG, Python `diagrams`）。現在の構成図は draw.io に移行したため、PNG だけが必要な場合の代替 |
+| Steering | [.kiro/steering/drawio-aws-architecture.md](.kiro/steering/drawio-aws-architecture.md) | draw.io 構成図の作図ルール（アイコン配置、グループ、線、ラベル、凡例など） |
+| Skill | [.kiro/skills/aws-architecture-diagram/](.kiro/skills/aws-architecture-diagram/SKILL.md) | AWS Labs 公式スキルの取り込み（Apache-2.0）。公式アイコンのシェイプで編集できる draw.io（`.drawio`）を作り、検証する。このリポジトリでは、ステアリング準拠のビルダー・チェッカー・PNG 描画スクリプトを `scripts/` に追加出所と変更点は [UPSTREAM.md](.kiro/skills/aws-architecture-diagram/UPSTREAM.md) |
 | Workflow | [.kiro/workflows/policy-to-aws-architecture.workflow.json](.kiro/workflows/policy-to-aws-architecture.workflow.json) | 課題抽出 → ソリューション設計とレビュー（最大3回）→ 構成図 → 整合性チェック → 報告 |
 | MCP 設定 | [.kiro/settings/mcp.json](.kiro/settings/mcp.json) | AWS Knowledge MCP Server（認証不要。読み取り専用ツールを自動承認） |
 
@@ -61,7 +63,8 @@ CLI の例：
 ### 構成図の再生成
 
 ```bash
-bash .kiro/skills/aws-diagrams-ja/scripts/render_diagrams.sh
+bash diagrams/build.sh            # 全23枚（docs/*.drawio と docs/img/*.png）
+bash diagrams/build.sh sol07-vod-catchup   # 1枚だけ
 ```
 
 詳しくは [diagrams/README.md](diagrams/README.md) を参照してください。
