@@ -15,7 +15,7 @@
 | Skill | aws-media-services | AWS（Agent Toolkit for AWS） | MediaConnect・MediaLive・MediaPackage・MediaTailor の設計ルール | — | 採用（Knowledge MCP から取得） |
 | Skill | aws-well-architected-review | AWS（Agent Toolkit for AWS） | 設計レビューの観点 | — | 採用（同上） |
 | Skill | waf（AI クローラー対応の手順を含む） | AWS（Agent Toolkit for AWS） | AI ボットの扱い | — | 採用（同上） |
-| Skill | aws-architecture-diagram | AWS（[awslabs/agent-plugins](https://github.com/awslabs/agent-plugins) の deploy-on-aws） | draw.io 形式の構成図 | — | 任意（編集可能な図が必要なとき） |
+| Skill | aws-architecture-diagram | AWS（[awslabs/agent-plugins](https://github.com/awslabs/agent-plugins) の deploy-on-aws） | draw.io 形式の構成図 | — | 導入済み（`.kiro/skills/aws-architecture-diagram/`。出所と変更点は同フォルダの `UPSTREAM.md`） |
 | Power | AWS Core | AWS（[kiro.dev/powers](https://kiro.dev/powers/)） | AWS MCP Server とスキル一式 | AWS 認証情報 | 構築段階で導入 |
 | Power | cloud-architect | Kiro 公式リポジトリ（[kirodotdev/powers](https://github.com/kirodotdev/powers)） | Pricing・Knowledge・API の MCP を束ねた設計支援 | AWS 認証情報 | 見積もり・CDK 作成の段階で導入 |
 | Power | AWS Security Analyzer | kiro.dev/powers | 構築後のセキュリティ点検 | AWS 認証情報 | 構築後に導入 |
@@ -92,7 +92,7 @@ Kiro の設定（このリポジトリの `.kiro/settings/mcp.json` に記載済
 | estimating-aws-workload-costs | 構成から月額費用を見積もる | Knowledge MCP の `retrieve_skill` |
 | aws-architecture-diagram | draw.io XML の構成図 | [awslabs/agent-plugins](https://github.com/awslabs/agent-plugins/tree/main/plugins/deploy-on-aws/skills/aws-architecture-diagram) |
 
-Kiro はスキルを `.kiro/skills/<名前>/SKILL.md` から読み込みます（[Kiro ドキュメント](https://kiro.dev/docs/skills/)）。公式スキルをコミットせず、必要なときに Knowledge MCP から取得する方針にしました。
+Kiro はスキルを `.kiro/skills/<名前>/SKILL.md` から読み込みます（[Kiro ドキュメント](https://kiro.dev/docs/skills/)）。公式スキルは、必要なときに Knowledge MCP から取得する方針にしました。ただし draw.io 用の `aws-architecture-diagram` は検証スクリプトと一緒に使うため、`.kiro/skills/` に取り込んでいます。
 
 ## このリポジトリで作ったもの
 

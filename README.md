@@ -22,6 +22,7 @@
 |---|---|---|
 | Skill | [.kiro/skills/policy-to-aws-solutions/](.kiro/skills/policy-to-aws-solutions/SKILL.md) | 資料 → 課題一覧 → AWS ソリューション一覧・対応表。放送分野の対応表、提供終了サービスの確認手順、AWS Knowledge MCP の CLI、整合性チェックのスクリプトを同梱 |
 | Skill | [.kiro/skills/aws-diagrams-ja/](.kiro/skills/aws-diagrams-ja/SKILL.md) | 日本語ラベルの AWS 構成図（PNG）。環境構築・描画スクリプト、共通スタイル、テンプレート |
+| Skill | [.kiro/skills/aws-architecture-diagram/](.kiro/skills/aws-architecture-diagram/SKILL.md) | AWS Labs 公式スキルの取り込み（Apache-2.0）。公式アイコンのシェイプで編集できる draw.io（`.drawio`）を作り、検証・プレビュー URL を出す。出所と変更点は [UPSTREAM.md](.kiro/skills/aws-architecture-diagram/UPSTREAM.md) |
 | Workflow | [.kiro/workflows/policy-to-aws-architecture.workflow.json](.kiro/workflows/policy-to-aws-architecture.workflow.json) | 課題抽出 → ソリューション設計とレビュー（最大3回）→ 構成図 → 整合性チェック → 報告 |
 | MCP 設定 | [.kiro/settings/mcp.json](.kiro/settings/mcp.json) | AWS Knowledge MCP Server（認証不要。読み取り専用ツールを自動承認） |
 

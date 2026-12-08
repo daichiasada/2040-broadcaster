@@ -102,6 +102,15 @@ if ! "$VENV/bin/python" -c "import diagrams" 2>/dev/null; then
     "$VENV/bin/pip" install -q "diagrams==$DIAGRAMS_VERSION"
   fi
 fi
+# defusedxml: required by the draw.io validator in .kiro/skills/aws-architecture-diagram
+if ! "$VENV/bin/python" -c "import defusedxml" 2>/dev/null; then
+  log "installing defusedxml==0.7.1 (draw.io validator)"
+  if command -v uv >/dev/null 2>&1; then
+    uv pip install -q --python "$VENV/bin/python" "defusedxml==0.7.1"
+  else
+    "$VENV/bin/pip" install -q "defusedxml==0.7.1"
+  fi
+fi
 
 # ---------------------------------------------------------------- 4. AWS Architecture Icons
 ICON_DIR="$TOOLS_DIR/aws-icons"
