@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
+  <!-- Community reception facility (antenna + houses) icon (original artwork for this repository, CC0). -->
+  <g fill="none" stroke="#232F3E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 8 L20 46"/>
+    <path d="M8 14 L32 14"/>
+    <path d="M11 9 L11 19 M16 8 L16 20 M24 8 L24 20 M29 9 L29 19"/>
+    <path d="M20 46 L20 52 L34 52"/>
+    <path d="M34 44 L42 37 L50 44 L50 56 L34 56 Z"/>
+    <path d="M40 56 L40 49 L44 49 L44 56"/>
+    <path d="M6 50 L12 45 L18 50 L18 58 L6 58 Z"/>
+    <path d="M18 54 L34 54" stroke-dasharray="2 3"/>
+    <path d="M50 50 L58 50 L58 58"/>
+  </g>
+</svg>
