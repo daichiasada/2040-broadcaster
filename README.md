@@ -8,14 +8,15 @@
 
 | ファイル | 内容 |
 |---|---|
+| [docs/00_overview-for-management.md](docs/00_overview-for-management.md) | 経営層・企画部門向け。局にとって何が変わるか、共同で負担するものと局に残すもの、費用の構造と比べる相手、最初の1年で試す2件 |
 | [docs/01_mcp-powers-research.md](docs/01_mcp-powers-research.md) | 必要な MCP・Powers・Skills の調査結果（AWS 公式・公式ベンダーの GitHub とドキュメントによる） |
 | [docs/02_issues.md](docs/02_issues.md) | 資料から抽出した課題40件と、対象外とした制度事項9件（出典ページつき） |
 | [docs/03_aws-solutions.md](docs/03_aws-solutions.md) | AWS ソリューション14件の一覧・詳細・段階案・課題との対応表・リージョン別の提供状況 |
-| [docs/04_architecture.md](docs/04_architecture.md) | 構成図23枚（draw.io）と、図ごとの流れの説明 |
+| [docs/04_architecture.md](docs/04_architecture.md) | 構成図27枚（draw.io）と、図ごとの流れの説明 |
 | [docs/*.drawio](docs/) / [docs/img/](docs/img/) | 構成図（draw.io）とプレビュー画像 |
 | [diagrams/](diagrams/) | 構成図のソース（Python）と生成スクリプト |
 
-読む順番：03 の一覧表 → 04 の全体像 → 関心のあるソリューションの詳細と図。
+読む順番：（経営層・企画部門は 00 から）03 の一覧表 → 04 の全体像 → 関心のあるソリューションの詳細と図。
 
 ## 再利用のための Kiro 資産
 
@@ -63,7 +64,7 @@ CLI の例：
 ### 構成図の再生成
 
 ```bash
-bash diagrams/build.sh            # 全23枚（docs/*.drawio と docs/img/*.png）
+bash diagrams/build.sh            # 全27枚（docs/*.drawio と docs/img/*.png）
 bash diagrams/build.sh sol07-vod-catchup   # 1枚だけ
 ```
 

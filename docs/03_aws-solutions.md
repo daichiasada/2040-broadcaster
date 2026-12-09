@@ -1,6 +1,6 @@
 # 03 AWS ソリューション一覧
 
-[02 課題一覧](02_issues.md) の課題に対し、AWS で実装・支援できる14のソリューション（SOL-01〜14）をまとめました。構成図は [04 構成図](04_architecture.md) にあります。
+[02 課題一覧](02_issues.md) の課題に対し、AWS で実装・支援できる14のソリューション（SOL-01〜14）をまとめました。構成図は [04 構成図](04_architecture.md) にあります。経営層・企画部門の方は、先に [00 局にとって何が変わるか](00_overview-for-management.md) を読むと全体をつかみやすくなります。
 
 ## 前提
 
@@ -14,7 +14,7 @@
 
 | ID | ソリューション | 主に対応する課題 | 中核の AWS サービス | 着手目安 | 構成図 |
 |---|---|---|---|---|---|
-| SOL-01 | 共同利用型クラウドマスター | C-1, C-2, C-3, A-1, L-1, D-2 | MediaConnect（Router）、EC2（パートナー送出ソフト）、Direct Connect、MediaLive Anywhere、MediaConnect Gateway | 段階2〜3 | [cloud-master-switching](04_architecture.md#sol01-cloud-master-switching) |
+| SOL-01 | 共同利用型クラウドマスター | C-1, C-2, C-3, A-1, L-1, D-2 | MediaConnect（Router）、EC2（パートナー送出ソフト）、Direct Connect、MediaLive Anywhere、MediaConnect Gateway | 段階2〜3 | [cloud-master-switching](04_architecture.md#sol01-cloud-master-switching)<br>[emergency-path](04_architecture.md#sol01-emergency-path)<br>[redundancy-monitoring](04_architecture.md#sol01-redundancy-monitoring) |
 | SOL-02 | 映像素材の共有基盤（系列・NHK・新聞社、ヘリ映像） | I-5, I-7, J-1, L-1 | MediaConnect エンタイトルメント、Router エンドポイント共有（RAM）、S3 | 段階1 | [material-sharing](04_architecture.md#sol02-material-sharing) |
 | SOL-03 | 災害時 BCP（東京・大阪）と災害情報の自動化 | J-1, J-3, A-1 | MediaConnect/MediaLive/MediaPackage（2リージョン）、Route 53・ARC、EventBridge、Lambda、Bedrock、Translate、Polly、Step Functions | 段階1〜2 | [two-region-live-delivery](04_architecture.md#sol03-two-region-live-delivery)<br>[disaster-info-automation](04_architecture.md#sol03-disaster-info-automation) |
 | SOL-04 | ブロードバンド代替配信（家庭直接・共聴の受信点IP化） | A-3, A-2, B-1, B-2 | MediaLive、MediaPackage v2、CloudFront、Cognito、DynamoDB、MediaConnect | 段階2〜3 | [broadband-home-delivery](04_architecture.md#sol04-broadband-home-delivery)<br>[community-antenna-ip](04_architecture.md#sol04-community-antenna-ip) |
@@ -24,12 +24,17 @@
 | SOL-08 | 権利情報の共通管理と配信可否の自動制御 | E-2, H-3, E-3 | DynamoDB、Bedrock Data Automation、EventBridge Scheduler、Step Functions、MediaLive スケジュール | 段階2 | [rights-control](04_architecture.md#sol08-rights-control) |
 | SOL-09 | レコメンドと公共性コンテンツの優先表示（災害モード） | G-1, F-4, E-4, J-1 | Personalize（プロモーション）、AppConfig、EventBridge、API Gateway | 段階2 | [recommendation-priority](04_architecture.md#sol09-recommendation-priority) |
 | SOL-10 | 視聴データの共同利活用基盤 | F-1, F-2, F-3, F-4, E-3 | Kinesis、Data Firehose、S3、Lake Formation、Macie、Clean Rooms、Redshift Serverless、AWS Quick、Data Exchange | 段階1 | [viewing-data-collection](04_architecture.md#sol10-viewing-data-collection)<br>[clean-rooms-sharing](04_architecture.md#sol10-clean-rooms-sharing) |
-| SOL-11 | 違法アップロードの検知と電子透かし | H-1, H-3 | S3 Vectors、Bedrock（埋め込みモデル）、Batch/Lambda、Step Functions、S3 Object Lock、AWS Quick、MediaConvert（NexGuard） | 段階1 | [illegal-upload-detection](04_architecture.md#sol11-illegal-upload-detection) |
+| SOL-11 | 違法アップロードの検知と電子透かし | H-1, H-3 | S3 Vectors、Bedrock（埋め込みモデル）、Batch/Lambda、Step Functions、S3 Object Lock、AWS Quick、MediaConvert（NexGuard） | 段階1 | [illegal-upload-detection](04_architecture.md#sol11-illegal-upload-detection)<br>[live-forensic-watermark](04_architecture.md#sol11-live-forensic-watermark) |
 | SOL-12 | AI クローラー対策と対価還元 | H-2, I-1 | AWS WAF Bot Control（AI アクティビティ、AI トラフィック課金）、CloudFront、Data Exchange | 段階1 | [ai-crawler-monetization](04_architecture.md#sol12-ai-crawler-monetization) |
-| SOL-13 | 地域ニュース・アーカイブの AI 活用と制作効率化 | I-1〜I-4, I-6, E-5, E-6, J-2, D-2 | S3・S3 Glacier、Transcribe、Bedrock（Knowledge Bases・Guardrails・Data Automation）、AgentCore、Step Functions、Athena、AWS Quick、MediaConvert、MediaTailor チャネルアセンブリ | 段階2 | [archive-ai-search](04_architecture.md#sol13-archive-ai-search)<br>[clip-distribution](04_architecture.md#sol13-clip-distribution) |
+| SOL-13 | 地域ニュース・アーカイブの AI 活用と制作効率化 | I-1〜I-4, I-6, E-5, E-6, J-2, D-2 | S3・S3 Glacier、Transcribe、Bedrock（Knowledge Bases・Guardrails・Data Automation）、AgentCore、Step Functions、Athena、AWS Quick、MediaConvert、MediaTailor チャネルアセンブリ | 段階2 | [archive-ai-search](04_architecture.md#sol13-archive-ai-search)<br>[clip-distribution](04_architecture.md#sol13-clip-distribution)<br>[media-asset-migration](04_architecture.md#sol13-media-asset-migration) |
 | SOL-14 | 共同利用基盤のセキュリティ・ガバナンス・運用自動化 | D-1, D-2, L-1, A-5 | Control Tower、Organizations、IAM Identity Center、GuardDuty、Inspector、Security Hub、Security Lake、AWS Continuum、Backup、DevOps Agent、Billing Conductor | 段階1 | [access-governance](04_architecture.md#sol14-access-governance)<br>[detection-response](04_architecture.md#sol14-detection-response)<br>[ops-recovery](04_architecture.md#sol14-ops-recovery) |
 
 ## 着手の順序（2040年に向けた段階案）
+
+局が最初の1年で試す件は、段階1の中でも次の2件に絞るのを勧めます。理由と確かめる点は [00 局にとって何が変わるか](00_overview-for-management.md#4-最初の1年で試す2件) にあります。
+
+- 報道番組の同時配信（SOL-07）
+- 中継局1局の遠隔監視（SOL-05）
 
 S2 は中長期ロードマップの必要性（L-2）を挙げています。資料にある期限と優先度から、次の3段階を案として置きました。
 
@@ -52,10 +57,17 @@ S2 は中長期ロードマップの必要性（L-2）を挙げています。�
 3. 局舎とは AWS Direct Connect（冗長2回線）で結びます。局内の IP マルチキャスト網は [MediaConnect Gateway](https://docs.aws.amazon.com/mediaconnect/latest/ug/gateway.html)、SDI 入力が残る機器は [MediaLive Anywhere](https://aws.amazon.com/medialive/features/anywhere/)（自社ハードウェアでの符号化をクラウドから管理）でつなぎます。
 4. 親局送信所への番組送出は、Direct Connect と閉域網で既存の STL/TTL 接続点へ戻します。
 5. 大阪リージョンに予備の送出系を置き、Router のリージョン間ルーティングで切り替えます。
+6. 緊急地震速報・緊急警報放送の割込み、時報、緊急時の切替は秒単位で動くため、局内の既存装置に残す前提にします。AWS は通常の番組の送出だけを担い、緊急情報は AWS を通さない経路で扱います（[図](04_architecture.md#sol01-emergency-path)）。SOL-03 の L アラート（文案生成とデスク承認）とは別の経路です。どの機能を局内に残すかは各局の技術部門が決めます。
+7. 受信は MediaConnect の[ソース冗長](https://docs.aws.amazon.com/mediaconnect/latest/ug/source-failover.html)（SMPTE 2022-7 に対応）、送出は別の AZ に現用・予備の EC2、符号化は MediaLive の[標準チャンネル](https://docs.aws.amazon.com/medialive/latest/ug/plan-redundancy-mode.html)（2パイプライン）にします。MediaLive は入力断・黒画面・無音を[入力切替の条件](https://docs.aws.amazon.com/medialive/latest/apireference/channels.html)にでき、CloudWatch と SNS で運用担当へ通知します（[図](04_architecture.md#sol01-redundancy-monitoring)）。
+8. データ放送・EPG・字幕は放送 TS の中にあります。送出から親局までの間の多重化を、局内に残すか、パートナー送出ソフトで行うかを局ごとに決めます。MediaLive は ARIB 字幕（ARIB STD-B37）を入力・出力の両方で扱えます（[対応形式](https://docs.aws.amazon.com/medialive/latest/ug/general-information-supported-formats.html)）。
+9. ローカル CM の差替、配信の広告挿入、権利処理が済んでいない区間の差替は、いずれも運行表（営放）の運行データが起点です。運行データを送出と配信の両方に渡し、同じ運行で放送と配信を動かします（[全体像](04_architecture.md#overview-broadcast-on-aws)）。
 
 前提・留意点
 
 - 放送法令の技術基準（設備の故障・損壊への対策など）にクラウド上の送出設備が適合するかの確認が前提です。
+- 遅延は、送出に使うと時報や秒単位の CM 運行に影響するため、実測してから局内に残す機能を決めます。目安は未測定で、測る項目は次のとおりです。局舎と AWS の往復（Direct Connect）、SRT のバッファ、Router の切替、送出ソフトの処理、送信所までの既存回線。参考として、フジテレビの制作事例のクラウド経由の遅延は約1.7秒でした（下記の事例。マスター送出の値ではありません）。
+- 送信所までの既存回線を再利用する場合の確認事項は次のとおりです。起点が局舎だと災害時に使えないため局舎の外へ移せるか、既存回線が非 IP なら変換機器が要ること、往復による遅延、回線契約上の変更可否。
+- ライブ配信の黒・無音・フリーズ・ラウドネス（ARIB TR-B32）の検知は、MediaLive の入力切替条件（入力断・黒画面・無音）と、パートナーの送出ソフトや測定機器で行う想定です。フリーズ検知と TR-B32 準拠の測定を AWS 単体で満たせるかは確認していません。
 - Router の入出力は1系統50 Mbps までです。それを超える素材は MediaConnect の Flow で扱います（AWS 公式スキル [aws-media-services](https://github.com/aws/agent-toolkit-for-aws/tree/main/skills/specialized-skills/media-services-skills/aws-media-services) の記載）。
 - 非圧縮伝送（AWS CDI）は東京のみ対応で、大阪は非対応です（[MediaConnect の機能別リージョン](https://docs.aws.amazon.com/mediaconnect/latest/ug/what-is-regions.html)）。
 - 参考事例：フジテレビは2026年2月の国際スポーツ大会で、スイッチャー・音声ミキサー・CG を EC2 上で動かし、MediaConnect で映像を回す制作をしました。クラウド経由の遅延は約1.7秒、ネットワーク費用は過去大会比45%減と報告されています（[AWS ブログ](https://aws.amazon.com/jp/blogs/news/fuji-television-lcp-2026/)）。マスター送出ではなく制作の事例です。
@@ -91,6 +103,7 @@ S2 は中長期ロードマップの必要性（L-2）を挙げています。�
 - 大阪リージョンでは Translate を提供する予定がなく、Polly のニューラル音声も東京のみです（[Polly FAQ](https://aws.amazon.com/polly/faqs)）。東京が使えない場合の自動化は、標準音声への切替や手動手順で補います。
 - 生成文の処理を国内に限る場合は、Japan クロスリージョン推論（東京・大阪で処理が完結）に対応したモデルを選びます（例：[Claude Sonnet 5.5、2026年12月](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/)）。
 - ARC の Readiness Check 機能は新規受付を停止しているため使いません（付録B）。
+- 緊急地震速報・緊急警報放送は、L アラートの情報とは別に、秒単位で動く局内の経路で扱います（SOL-01 の[図](04_architecture.md#sol01-emergency-path)）。この節の文案生成とデスク承認の経路には入れません。
 
 ### SOL-04 ブロードバンド代替配信（家庭直接・共聴の受信点IP化）
 
@@ -100,7 +113,7 @@ S2 は中長期ロードマップの必要性（L-2）を挙げています。�
 
 1. エリア単位の代替配信チャンネルを MediaConnect → MediaLive → MediaPackage v2（SPEKE 対応 DRM）→ CloudFront で作ります。
 2. 視聴できる世帯を限るため、世帯アカウント（Amazon Cognito）と対象エリア・世帯台帳（DynamoDB）を持ち、API Gateway と Lambda が視聴トークン（CloudFront 署名付き Cookie）を発行します。IP アドレスの位置情報ではエリアを正確に判定できないため、登録住所による判定を主にし、CloudFront の地理的制限は国外の遮断に使います。
-3. 辺地共聴施設は受信点を IP 化します。MediaConnect から施設ごとに SRT で出し、現地の IP 受信機・再変調器（パートナー機器）で既設の同軸網に流します。小規模中継局を止める前に共聴施設を移せるので、S2 2-② の順序に合います。
+3. 辺地共聴施設は受信点を IP 化します。MediaConnect から施設ごとに SRT で出し、現地の IP 受信機・再変調器（パートナー機器）で既設の同軸網に流します。データ放送・EPG・字幕を含む放送 TS は作り直さず、そのまま SRT で運びます。小規模中継局を止める前に共聴施設を移せるので、S2 2-② の順序に合います。
 4. 光回線がない地域の回線候補として、Amazon の低軌道衛星ブロードバンド Amazon Leo があります。国内ではスカパーJSAT が法人・公共向けの販売代理店契約を結んでいます（[2026-06-12 発表](https://en.skyperfectjsat.space/en/news/20260612)）。AWS ではなく Amazon の別サービスで、提供エリア・品質・料金は確認が必要です。
 5. 衛星によるセーフティネット（BS 等）は AWS の対象外として構成図に併記しました（B-2、X-9）。
 
@@ -157,6 +170,8 @@ S2 は中長期ロードマップの必要性（L-2）を挙げています。�
 - AWS Elemental Inference（縦型化・自動字幕）は東京・大阪リージョンで提供されておらず（[エンドポイント一覧](https://docs.aws.amazon.com/general/latest/gr/elemental-inference.html)）、Smart Subtitles の対応言語にも日本語はありません（[API リファレンス](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_SubtitlingConfig.html)）。現時点では使いません。
 - AWS 公式スキル aws-media-services は、MediaPackage v2 から取得するすべての CDN でオリジンシールドを有効にするよう求めています（MediaPackage v2 のマニフェスト要求の上限 1,000 RPS への対策）。
 - DRM キーサーバーは SPEKE 対応パートナー、広告判定サーバー（ADS）は既存の広告配信事業者等を使います。
+- サーバー側の広告挿入（MediaTailor）は、CM 区間の合図（SCTE-35）が入力に含まれることが条件です。運行データから作った合図を、MediaLive に渡す経路を決めます。MediaLive は入力に含まれる SCTE-35 を通すこと、API などで合図を挿入することができます（[ブログ](https://aws.amazon.com/blogs/media/awse-choosing-aws-live-streaming-solution-for-use-case/)）。
+- ARIB 字幕を配信用の字幕形式（WebVTT など）に変換できるかは、実機で確認します。MediaLive は ARIB 字幕を入力・出力で扱えますが、MediaConvert の字幕対応表では ARIB を確認できませんでした（[対応表](https://docs.aws.amazon.com/mediaconvert/latest/ug/captions-support-tables.html)）。見逃し配信用の変換は、字幕を別のファイルに変えて渡す方法も含めて確認します。
 
 ### SOL-08 権利情報の共通管理と配信可否の自動制御
 
@@ -216,6 +231,7 @@ S2 は中長期ロードマップの必要性（L-2）を挙げています。�
 3. 類似度の高いものは Step Functions で担当者の確認に回し、確定したものを各プラットフォームに削除申請します。証跡は S3 Object Lock で改ざんできない形で残します。
 4. 違法アップロードと広告表示の状況を AWS Quick で報告書にし、広告主・広告会社と共有します（S1 p.10 のブランドセーフティの論点）。
 5. 自社配信の番組には MediaConvert の Nagra NexGuard ファイルマーカーで電子透かしを入れ（[API リファレンス](https://docs.aws.amazon.com/mediaconvert/latest/apireference/presets.html)、パートナーのライセンスが必要）、流出元の特定に使います。
+6. ライブ配信の流出元の特定には、ファイル向けの透かし（上記）が使えません。MediaLive の[A/B 透かし](https://docs.aws.amazon.com/medialive/latest/ug/feature-ab-watermark.html)（Irdeto が最初の対応事業者）で同じ映像の A・B 2種を作り、MediaPackage と CloudFront で視聴セッションごとに組み合わせを変えます。パートナー（Nagra NexGuard など）の[ライブ向けの方式](https://aws.amazon.com/blogs/media/securing-premium-live-content-with-nagra-nexguard-forensic-watermarking-on-aws/)もあります。提供状況とライセンスは要確認です（[図](04_architecture.md#sol11-live-forensic-watermark)）。
 
 前提・留意点
 
@@ -250,6 +266,7 @@ S2 は中長期ロードマップの必要性（L-2）を挙げています。�
 4. Athena と AWS Quick で、ニュースの地域差・テーマ別の傾向を分析します（I-2）。
 5. 承認された区間を MediaConvert で縦型・短尺のクリップにして SNS・配信に出し（E-6）、Translate で多言語にし、MediaTailor の[チャネルアセンブリ](https://docs.aws.amazon.com/mediatailor/latest/ug/ca-cdn-wflw.html)で地域の FAST チャンネル（広告付き無料のネット上のチャンネル）を作ります（I-1、E-3）。
 6. 分析結果とアーカイブは、自治体・地域企業向けの放送外事業にも使えます（I-3）。
+7. 既存の LTO・ODA・VTR の資産は、先にファイル化してから S3 へ取り込みます（[図](04_architecture.md#sol13-media-asset-migration)）。ファイルとして読み出せる LTO・ODA は AWS DataSync で転送・照合し、VTR は自社設備またはパートナーでデジタル化してから取り込みます。保存層は、収益化の計画（再利用が見込まれるか）に合わせて、取り出しの早い層か安い層かを選びます。LTO のバックアップソフトの形式のまま移す場合は、Storage Gateway のテープゲートウェイ（仮想テープ）が選択肢になります（[FAQ](https://aws.amazon.com/storagegateway/faqs/)）。Snowball Edge は新規受付を終了しているため使いません（付録B）。
 
 前提・留意点
 

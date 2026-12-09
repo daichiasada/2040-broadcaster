@@ -1,6 +1,6 @@
 <mxfile host="Electron" version="29.6.1">
   <diagram name="sol01-cloud-master-switching" id="sol01-cloud-master-switching">
-    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1336" pageHeight="740" math="0" shadow="0">
+    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1336" pageHeight="760" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -177,8 +177,8 @@
         <mxCell id="notes-separator" value="" style="line;strokeWidth=1;html=1;strokeColor=#CCCCCC;fontFamily=Helvetica;" parent="1" vertex="1">
           <mxGeometry x="50" y="560" width="1236" height="10" as="geometry" />
         </mxCell>
-        <mxCell id="notes-text" value="目的: 系列・ブロック単位でマスター機能をクラウドに集約し、更新費と運用人員を分担する。&lt;br&gt;設計判断: 送出系は局ごとに分け、ローカル枠・CM差替の自由度を局側に残す。送信所までの既存回線は変えず、Direct Connect でその起点まで戻す。&lt;br&gt;要確認: 回線の起点が局舎だと災害時に使えないため、局舎の外へ移せるか。既存回線が非IPなら変換機器が要る。往復による遅延と、回線契約上の変更可否も実測・確認する。&lt;br&gt;対応: SOL-01（課題 C-1, C-2, C-3, A-1） / 更新: 2026-12-08" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
-          <mxGeometry x="50" y="572" width="1236" height="74" as="geometry" />
+        <mxCell id="notes-text" value="目的: 系列・ブロック単位でマスター機能をクラウドに集約し、更新費と運用人員を分担する。&lt;br&gt;設計判断: 送出系は局ごとに分け、ローカル枠・CM差替の自由度を局側に残す。送信所までの既存回線は変えず、Direct Connect でその起点まで戻す。&lt;br&gt;要確認: データ放送・EPG・字幕を含む放送 TS の多重化を、局内に残すか、パートナー送出ソフトで行うかを決める。&lt;br&gt;要確認: 回線の起点が局舎だと災害時に使えないため、局舎の外へ移せるか。既存回線が非IPなら変換機器が要る。往復による遅延と、回線契約上の変更可否も実測・確認する。&lt;br&gt;対応: SOL-01（課題 C-1, C-2, C-3, A-1） / 更新: 2026-12-08" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="50" y="572" width="1236" height="90" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

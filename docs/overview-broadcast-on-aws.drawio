@@ -46,6 +46,9 @@
         <mxCell id="station" value="局舎&lt;div&gt;&lt;i&gt;キー局・ローカル局&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#232F3D;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.servers;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="office-group" vertex="1">
           <mxGeometry x="45" y="124" width="48" height="48" as="geometry" />
         </mxCell>
+        <mxCell id="traffic" value="運行表（営放）&lt;div&gt;&lt;i&gt;CM・番組の運行データ&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#232F3D;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.servers;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="office-group" vertex="1">
+          <mxGeometry x="45" y="244" width="48" height="48" as="geometry" />
+        </mxCell>
         <mxCell id="direct-connect" value="Direct Connect&lt;div&gt;&lt;i&gt;閉域接続&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#8C4FFF;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.direct_connect;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="aws-cloud" vertex="1">
           <mxGeometry x="60" y="124" width="48" height="48" as="geometry" />
         </mxCell>
@@ -78,6 +81,14 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
+        <mxCell id="edge-traffic-to-medialive" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="traffic" target="medialive" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-traffic-to-medialive-label" value="運行データ（配信）" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;labelBackgroundColor=default;whiteSpace=nowrap;" connectable="0" vertex="1" parent="edge-traffic-to-medialive">
+          <mxGeometry relative="1" x="0" y="0" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
         <mxCell id="edge-direct-connect-to-router" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="direct-connect" target="router" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
@@ -94,7 +105,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge-router-to-medialive" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="router" target="medialive" edge="1">
+        <mxCell id="edge-router-to-medialive" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" parent="1" source="router" target="medialive" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="edge-router-to-medialive-label" value="配信用の番組" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;labelBackgroundColor=default;whiteSpace=nowrap;" connectable="0" vertex="1" parent="edge-router-to-medialive">
@@ -137,7 +148,7 @@
         <mxCell id="notes-separator" value="" style="line;strokeWidth=1;html=1;strokeColor=#CCCCCC;fontFamily=Helvetica;" parent="1" vertex="1">
           <mxGeometry x="50" y="552" width="1236" height="10" as="geometry" />
         </mxCell>
-        <mxCell id="notes-text" value="目的: 同じ映像を、放送波（上段）とネット配信（下段）の両方へ届ける全体像。個別の仕組みは各ソリューションの図で説明する。&lt;br&gt;設計判断: 受信と切替を MediaConnect に集め、送出系と配信系を分けて運用する。&lt;br&gt;対応: SOL-01, SOL-07 ほか / 更新: 2026-12-08" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+        <mxCell id="notes-text" value="目的: 同じ映像を、放送波（上段）とネット配信（下段）の両方へ届ける全体像。個別の仕組みは各ソリューションの図で説明する。&lt;br&gt;設計判断: 受信と切替を MediaConnect に集め、送出系と配信系を分けて運用する。ローカルCMの差替、配信の広告挿入、権利処理が済んでいない区間の差替は、いずれも運行データが起点になるため、同じ運行表で放送と配信を動かす。&lt;br&gt;対応: SOL-01, SOL-07 ほか / 更新: 2026-12-08" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
           <mxGeometry x="50" y="564" width="1236" height="58" as="geometry" />
         </mxCell>
       </root>

@@ -107,7 +107,7 @@
         <mxCell id="notes-separator" value="" style="line;strokeWidth=1;html=1;strokeColor=#CCCCCC;fontFamily=Helvetica;" parent="1" vertex="1">
           <mxGeometry x="50" y="510" width="897.4" height="10" as="geometry" />
         </mxCell>
-        <mxCell id="notes-text" value="目的: 設備の老朽化と組合員の減少で維持が難しい共聴施設を、受信点だけIP化して延命する。&lt;br&gt;設計判断: 小規模中継局を廃止する前に、その電波を受けている共聴施設を先に移す。光回線がない場所は衛星回線を候補にする（提供条件は要確認）。&lt;br&gt;対応: SOL-04（課題 B-1, A-3） / 更新: 2026-12-08" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+        <mxCell id="notes-text" value="目的: 設備の老朽化と組合員の減少で維持が難しい共聴施設を、受信点だけIP化して延命する。&lt;br&gt;設計判断: 放送の TS（データ放送・EPG・字幕を含む）を作り直さず、そのまま SRT で運ぶ。小規模中継局を廃止する前に、その電波を受けている共聴施設を先に移す。光回線がない場所は衛星回線を候補にする（提供条件は要確認）。&lt;br&gt;対応: SOL-04（課題 B-1, A-3） / 更新: 2026-12-08" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
           <mxGeometry x="50" y="522" width="897.4" height="58" as="geometry" />
         </mxCell>
       </root>
