@@ -72,11 +72,13 @@ draw.io ファイル: [sol01-cloud-master-switching.drawio](sol01-cloud-master-s
 3. Direct Connect → MediaConnect Router（SRT（映像））
 4. MediaConnect Router → EC2 送出（局A）（局A向け分配）
 5. MediaConnect Router → EC2 送出（局B）（局B向け分配）
-6. EC2 送出（局A） → 親局送信所（局A）（番組出力）
-7. EC2 送出（局B） → 親局送信所（局B）（番組出力）
+6. EC2 送出（局A・局B） → Direct Connect（番組出力）
+7. Direct Connect → 既存回線の起点（局A・局B）（局別に分けて送る）
+8. 既存回線の起点 → 親局送信所（既存の STL/TTL）
 
 - 目的: 系列・ブロック単位でマスター機能をクラウドに集約し、更新費と運用人員を分担する。
-- 設計判断: 送出系は局ごとに分け、ローカル枠・CM差替の自由度を局側に残す。
+- 設計判断: 送出系は局ごとに分け、ローカル枠・CM差替の自由度を局側に残す。送信所までの既存回線は変えず、Direct Connect でその起点まで戻す。
+- 要確認: 回線の起点が局舎だと災害時に使えないため、局舎の外へ移せるか。既存回線が非IPなら変換機器が要る。往復による遅延と、回線契約上の変更可否も実測・確認する。
 - 対応: SOL-01（課題 C-1, C-2, C-3, A-1）
 
 ## 映像素材の共有 - 取材映像を他社へ同時に渡す
