@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | SOL-01 | 共同利用型クラウドマスター | C-1, C-2, C-3, A-1, L-1, D-2 | MediaConnect（Router）、EC2（パートナー送出ソフト）、Direct Connect、MediaLive Anywhere、MediaConnect Gateway | 段階2〜3 | [cloud-master-switching](04_architecture.md#sol01-cloud-master-switching)<br>[emergency-path](04_architecture.md#sol01-emergency-path)<br>[redundancy-monitoring](04_architecture.md#sol01-redundancy-monitoring) |
 | SOL-02 | 映像素材の共有基盤（系列・NHK・新聞社、ヘリ映像） | I-5, I-7, J-1, L-1 | MediaConnect エンタイトルメント、Router エンドポイント共有（RAM）、S3 | 段階1 | [material-sharing](04_architecture.md#sol02-material-sharing) |
-| SOL-03 | 災害時 BCP（東京・大阪）と災害情報の自動化 | J-1, J-3, A-1 | MediaConnect/MediaLive/MediaPackage（2リージョン）、Route 53・ARC、EventBridge、Lambda、Bedrock、Translate、Polly、Step Functions | 段階1〜2 | [two-region-live-delivery](04_architecture.md#sol03-two-region-live-delivery)<br>[disaster-info-automation](04_architecture.md#sol03-disaster-info-automation) |
+| SOL-03 | 災害時 BCP（東京・大阪）と災害情報の自動化 | J-1, J-3, A-1 | MediaConnect/MediaLive/MediaPackage（2リージョン）、Route 53・ARC、EventBridge、Lambda、Bedrock、Translate、Polly、Step Functions | 段階1〜2 | [two-region-live-delivery](04_architecture.md#sol03-two-region-live-delivery)<br>[disaster-info-automation](04_architecture.md#sol03-disaster-info-automation)<br>[aws-outage-fallback](04_architecture.md#sol03-aws-outage-fallback) |
 | SOL-04 | ブロードバンド代替配信（家庭直接・共聴の受信点IP化） | A-3, A-2, B-1, B-2 | MediaLive、MediaPackage v2、CloudFront、Cognito、DynamoDB、MediaConnect | 段階2〜3 | [broadband-home-delivery](04_architecture.md#sol04-broadband-home-delivery)<br>[community-antenna-ip](04_architecture.md#sol04-community-antenna-ip) |
 | SOL-05 | 中継局・共聴施設の遠隔監視と、廃局・リパック判断のデータ基盤 | A-1〜A-5, B-1, L-2, D-2 | IoT Core、IoT Greengrass、IoT SiteWise、Managed Grafana、SageMaker AI、S3、Glue、Athena、AWS Quick、Location Service、Batch | 段階1 | [relay-monitoring](04_architecture.md#sol05-relay-monitoring)<br>[abolition-planning-data](04_architecture.md#sol05-abolition-planning-data) |
 | SOL-06 | ラジオの IP 配信補完 | K-1, K-2, J-1 | MediaConnect、MediaLive（音声のみの HLS）、MediaPackage v2、CloudFront、Polly | 段階2 | [radio-ip-streaming](04_architecture.md#sol06-radio-ip-streaming) |
@@ -104,6 +104,21 @@ S2 は中長期ロードマップの必要性（L-2）を挙げています。�
 - 生成文の処理を国内に限る場合は、Japan クロスリージョン推論（東京・大阪で処理が完結）に対応したモデルを選びます（例：[Claude Sonnet 5.5、2026年12月](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/)）。
 - ARC の Readiness Check 機能は新規受付を停止しているため使いません（付録B）。
 - 緊急地震速報・緊急警報放送は、L アラートの情報とは別に、秒単位で動く局内の経路で扱います（SOL-01 の[図](04_architecture.md#sol01-emergency-path)）。この節の文案生成とデスク承認の経路には入れません。
+
+#### AWS 障害時の最低限の備え
+
+AWS のサービスやリージョンが止まっても放送を止めないための、最低限の備えです（[図](04_architecture.md#sol03-aws-outage-fallback)）。必ず置くものと、余力があれば置くものに分けました。
+
+| 優先 | 備え | 内容 |
+|---|---|---|
+| 必須 | 局内の予備送出を残す | 移行が済むまで、局内の既存の送出系を予備として残す。AWS の出力が途絶えたら、局内の割込み・切替装置が入力断を検知して予備へ切り替える。切替の判断を AWS の外に置くことで、AWS の管理 API や監視が使えなくても動く |
+| 必須 | 手動運用の手順と訓練 | 自動化（災害情報の文案生成など）が止まった場合に、局内で手動で出す手順を用意する。切戻しの訓練を定期的に行う（AWS Resilience Hub の[推奨レジリエンステスト](https://aws.amazon.com/jp/about-aws/whats-new/2026/08/aws-resilience-hub/)や AWS Fault Injection Service が使える） |
+| 必須 | 回線の冗長 | Direct Connect は別拠点の冗長構成にし、Site-to-Site VPN を予備にする（[AWS の推奨](https://aws.amazon.com/directconnect/resiliency-recommendation/)）。VPN は帯域が小さいため、必要な最小の帯域を先に確認する |
+| 推奨 | 東京の障害に備えた大阪の待機系 | 大阪に待機系の受信・送出を置く。常時動かすか、障害時に起動するかは費用と切替時間で決める。切替は、障害時に使えなくなる可能性のある管理操作に頼らず、データプレーンの機能（Route 53 のヘルスチェックによる切替、ARC のルーティングコントロール）を使う（[AWS の設計指針](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_withstand_component_failures_avoid_control_plane.html)） |
+| 推奨 | ネット配信の縮退 | CloudFront のオリジンを東京と大阪の2つにする。両方が使えない場合は、別リージョンに置いた案内ページを返す（[カスタムエラーページ](https://aws.amazon.com/blogs/networking-and-content-delivery/improve-your-website-availability-with-amazon-cloudfront/)）。災害情報は、地上波・ラジオを一次の手段とする |
+| 推奨 | 設定・素材の複製 | 送出ソフトの設定、運行データ、重要な素材は、S3 のリージョン間レプリケーションと局内のコピーの両方に持つ |
+
+**VPC Multipath Resilience は、今は使えません。** リージョン間の通信を物理的に別の経路へ複製して、パケット欠損や経路切替の遅れを防ぐ機能です。VPC のリージョン間ピアリング、Transit Gateway のリージョン間ピアリング、Cloud WAN のリージョン間通信が対象で、リージョン間の通信に99.999%の可用性 SLA がつきます（[発表](https://aws.amazon.com/about-aws/whats-new/2026/11/vpc-tgw-cloudwan-99999-sla/)、[機能ページ](https://aws.amazon.com/vpc/features/vpc-multipath-resilience/)）。ただし、提供は米国東部（バージニア北部・オハイオ）、米国西部（北カリフォルニア・オレゴン）、欧州（アイルランド）で、東京・大阪では提供されていません（2026-12時点）。東京と大阪の間の通信には使えないため、提供が始まった時点で、SOL-03 の東京・大阪間（素材のレプリケーション、待機系への番組の受け渡し）に使えるかを評価します。この機能が守るのはリージョン間のバックボーンの通信です。サービスやリージョンそのものの障害と、局舎と AWS の間の回線（Direct Connect）は対象外なので、上の表の備えは別に必要です。
 
 ### SOL-04 ブロードバンド代替配信（家庭直接・共聴の受信点IP化）
 

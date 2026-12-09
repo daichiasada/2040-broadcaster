@@ -2,7 +2,7 @@
 
 [03 AWS ソリューション一覧](03_aws-solutions.md) の構成を図にしました。図は draw.io 形式（`docs/*.drawio`）で、プレビュー画像（`docs/img/*.png`）を本文に埋め込んでいます。作図ルールはステアリング [`.kiro/steering/drawio-aws-architecture.md`](../.kiro/steering/drawio-aws-architecture.md) に従っています。
 
-ソースは [`diagrams/specs/`](../diagrams/specs/) の Python です。`bash diagrams/build.sh` で draw.io と PNG を作り直し、ステアリングの自動チェックと draw.io の検証も実行します。手順は [diagrams/README.md](../diagrams/README.md) にあります。
+ソースは [`diagrams/specs/`](../diagrams/specs/) の Python です。`bash diagrams/build.sh` で draw.io と PNG を作り直し、ステアリングの自動チェックと draw.io の検証も実行します。この文書は `python3 diagrams/gen_architecture_doc.py` で作り直せます。手順は [diagrams/README.md](../diagrams/README.md) にあります。
 
 線の種類は図ごとの凡例を見てください。実線が主な流れ、破線が非同期・制御・補助の流れ、点線が統制ルールの適用です。
 
@@ -13,6 +13,7 @@
 | [緊急情報の経路](#sol01-emergency-path) | 緊急地震速報などは AWS を通さず、局内の装置で番組に割り込ませる | SOL-01 |
 | [放送の冗長構成と品質監視](#sol01-redundancy-monitoring) | 受信から送出までを2系統にし、黒画面・無音などを検知して切り替える | SOL-01、SOL-07 |
 | [映像素材の共有](#sol02-material-sharing) | ヘリ・中継の映像を、NHK・他局・新聞社と共有する | SOL-02 |
+| [AWS 障害時の備え](#sol03-aws-outage-fallback) | AWS の出力が途絶えたら、局内の装置が判断して既存の送出系へ切り替える | SOL-01、SOL-03 |
 | [災害情報の自動化](#sol03-disaster-info-automation) | 自治体の災害情報から文案を作り、デスクの承認後にアプリとテロップへ出す | SOL-03 |
 | [災害時 BCP](#sol03-two-region-live-delivery) | 局舎が被災しても、副系のリージョンから配信を続ける | SOL-03 |
 | [ブロードバンド代替](#sol04-broadband-home-delivery) | 対象エリアの登録世帯だけが見られる代替配信 | SOL-04 |
@@ -157,6 +158,31 @@ draw.io ファイル: [sol02-material-sharing.drawio](sol02-material-sharing.dra
 - 目的: 取材網の維持費を、系列・地域ブロック・新聞社で分担する。災害時は系列局の応援映像も同じ仕組みで受ける。
 - 設計判断: ライブはエンタイトルメントで同時に渡し、取り消しは提供元が制御する。ファイルは S3 の共有で渡す。
 - 対応: SOL-02（課題 I-5, I-7, J-1, L-1）
+
+## AWS 障害時の備え - 局内の予備送出へ戻す
+<a id="sol03-aws-outage-fallback"></a>
+
+![AWS 障害時の備え - 局内の予備送出へ戻す](img/sol03-aws-outage-fallback.png)
+
+draw.io ファイル: [sol03-aws-outage-fallback.drawio](sol03-aws-outage-fallback.drawio)
+
+AWS の出力が途絶えたら、局内の装置が判断して既存の送出系へ切り替える。
+
+流れ：
+
+1. MediaConnect → EC2 送出（東京）（番組）
+2. MediaConnect → MediaConnect（待機系へ）
+3. MediaConnect → EC2 送出（大阪）（番組）
+4. EC2 送出（東京） → Direct Connect（番組出力）
+5. EC2 送出（大阪） → Direct Connect（待機系の出力）
+6. Direct Connect → 割込み・切替装置（通常の番組）
+7. 局内の予備送出 → 割込み・切替装置（予備の番組）
+8. 割込み・切替装置 → 親局送信所（既存回線）
+
+- 目的: AWS のサービスやリージョンが止まっても、放送を止めない最低限の備えを置く。
+- 設計判断: 切替の判断は AWS の外（局内の装置）に置く。AWS の管理 API や AWS 内の監視が使えない状況でも切り替わるようにするため。移行が済むまで、局内の既存送出系は予備として残す。
+- 要確認: 局内の予備を残す範囲と期間、切替までの許容時間（未測定）、大阪の待機系を常時動かすか障害時に起動するか。
+- 対応: SOL-03, SOL-01（課題 J-1, A-1, C-1）
 
 ## 災害情報の自動化 - 承認後に多経路へ配信
 <a id="sol03-disaster-info-automation"></a>
