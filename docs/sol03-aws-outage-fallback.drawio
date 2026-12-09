@@ -1,6 +1,6 @@
 <mxfile host="Electron" version="29.6.1">
   <diagram name="sol03-aws-outage-fallback" id="sol03-aws-outage-fallback">
-    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1348" pageHeight="860" math="0" shadow="0">
+    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1348" pageHeight="880" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -70,7 +70,7 @@
         <mxCell id="direct-connect" value="Direct Connect&lt;div&gt;&lt;i&gt;VPN を予備回線に&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#8C4FFF;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.direct_connect;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="aws-cloud" vertex="1">
           <mxGeometry x="629.6" y="124" width="48" height="48" as="geometry" />
         </mxCell>
-        <mxCell id="standby" value="局内の予備送出&lt;div&gt;&lt;i&gt;既存の送出系を残す&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#232F3D;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.servers;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="1" vertex="1">
+        <mxCell id="standby" value="局内の予備送出&lt;div&gt;&lt;i&gt;既存設備または Outposts&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#232F3D;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.servers;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="1" vertex="1">
           <mxGeometry x="830" y="394" width="48" height="48" as="geometry" />
         </mxCell>
         <mxCell id="switcher" value="割込み・切替装置&lt;div&gt;&lt;i&gt;局内で入力断を検知&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#232F3D;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.servers;outlineConnect=0;fontColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;fontFamily=Helvetica;" parent="1" vertex="1">
@@ -161,8 +161,8 @@
         <mxCell id="notes-separator" value="" style="line;strokeWidth=1;html=1;strokeColor=#CCCCCC;fontFamily=Helvetica;" parent="1" vertex="1">
           <mxGeometry x="50" y="680" width="1248" height="10" as="geometry" />
         </mxCell>
-        <mxCell id="notes-text" value="目的: AWS のサービスやリージョンが止まっても、放送を止めない最低限の備えを置く。&lt;br&gt;設計判断: 切替の判断は AWS の外（局内の装置）に置く。AWS の管理 API や AWS 内の監視が使えない状況でも切り替わるようにするため。移行が済むまで、局内の既存送出系は予備として残す。&lt;br&gt;要確認: 局内の予備を残す範囲と期間、切替までの許容時間（未測定）、大阪の待機系を常時動かすか障害時に起動するか。&lt;br&gt;対応: SOL-03, SOL-01（課題 J-1, A-1, C-1） / 更新: 2026-12-08" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
-          <mxGeometry x="50" y="692" width="1248" height="74" as="geometry" />
+        <mxCell id="notes-text" value="目的: AWS のサービスやリージョンが止まっても、放送を止めない最低限の備えを置く。&lt;br&gt;設計判断: 切替の判断は AWS の外（局内の装置）に置く。AWS の管理 API や AWS 内の監視が使えない状況でも切り替わるようにするため。移行が済むまで、局内の既存送出系は予備として残す。&lt;br&gt;選択肢: 局内の予備は既存設備のまま残すか、局舎・データセンターに Outposts を置いて同じ送出ソフトを動かす。Outposts では MediaConnect などの Media 系は動かせず、EC2 のみ。&lt;br&gt;要確認: 局内の予備を残す範囲と期間、Outposts の設置条件・費用と、送出ソフトの Outposts 対応、切替までの許容時間（未測定）、大阪の待機系を常時動かすか障害時に起動するか。&lt;br&gt;対応: SOL-03, SOL-01（課題 J-1, A-1, C-1） / 更新: 2026-12-08" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="50" y="692" width="1248" height="90" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

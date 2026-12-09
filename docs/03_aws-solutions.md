@@ -66,6 +66,7 @@ S2 は中長期ロードマップの必要性（L-2）を挙げています。�
 
 - 放送法令の技術基準（設備の故障・損壊への対策など）にクラウド上の送出設備が適合するかの確認が前提です。
 - 遅延は、送出に使うと時報や秒単位の CM 運行に影響するため、実測してから局内に残す機能を決めます。目安は未測定で、測る項目は次のとおりです。局舎と AWS の往復（Direct Connect）、SRT のバッファ、Router の切替、送出ソフトの処理、送信所までの既存回線。参考として、フジテレビの制作事例のクラウド経由の遅延は約1.7秒でした（下記の事例。マスター送出の値ではありません）。
+- 送出の EC2 を、送信所までの既存回線の起点に近い場所（局舎、またはデータセンター）の AWS Outposts に置く案もあります。局舎と AWS の往復を減らせる可能性があります。ただし MediaConnect などの Media 系は Outposts で動かせず、映像の受信・切替はリージョン側に残ります。詳細と未確認事項は SOL-03 の「AWS 障害時の最低限の備え」に書きました。
 - 送信所までの既存回線を再利用する場合の確認事項は次のとおりです。起点が局舎だと災害時に使えないため局舎の外へ移せるか、既存回線が非 IP なら変換機器が要ること、往復による遅延、回線契約上の変更可否。
 - ライブ配信の黒・無音・フリーズ・ラウドネス（ARIB TR-B32）の検知は、MediaLive の入力切替条件（入力断・黒画面・無音）と、パートナーの送出ソフトや測定機器で行う想定です。フリーズ検知と TR-B32 準拠の測定を AWS 単体で満たせるかは確認していません。
 - Router の入出力は1系統50 Mbps までです。それを超える素材は MediaConnect の Flow で扱います（AWS 公式スキル [aws-media-services](https://github.com/aws/agent-toolkit-for-aws/tree/main/skills/specialized-skills/media-services-skills/aws-media-services) の記載）。
@@ -111,12 +112,19 @@ AWS のサービスやリージョンが止まっても放送を止めないた�
 
 | 優先 | 備え | 内容 |
 |---|---|---|
-| 必須 | 局内の予備送出を残す | 移行が済むまで、局内の既存の送出系を予備として残す。AWS の出力が途絶えたら、局内の割込み・切替装置が入力断を検知して予備へ切り替える。切替の判断を AWS の外に置くことで、AWS の管理 API や監視が使えなくても動く |
+| 必須 | 局内の予備送出を残す | 移行が済むまで、局内の既存の送出系を予備として残す。AWS の出力が途絶えたら、局内の割込み・切替装置が入力断を検知して予備へ切り替える。切替の判断を AWS の外に置くことで、AWS の管理 API や監視が使えなくても動く。置き場所は既存設備のままか、AWS Outposts（下記） |
 | 必須 | 手動運用の手順と訓練 | 自動化（災害情報の文案生成など）が止まった場合に、局内で手動で出す手順を用意する。切戻しの訓練を定期的に行う（AWS Resilience Hub の[推奨レジリエンステスト](https://aws.amazon.com/jp/about-aws/whats-new/2026/08/aws-resilience-hub/)や AWS Fault Injection Service が使える） |
 | 必須 | 回線の冗長 | Direct Connect は別拠点の冗長構成にし、Site-to-Site VPN を予備にする（[AWS の推奨](https://aws.amazon.com/directconnect/resiliency-recommendation/)）。VPN は帯域が小さいため、必要な最小の帯域を先に確認する |
 | 推奨 | 東京の障害に備えた大阪の待機系 | 大阪に待機系の受信・送出を置く。常時動かすか、障害時に起動するかは費用と切替時間で決める。切替は、障害時に使えなくなる可能性のある管理操作に頼らず、データプレーンの機能（Route 53 のヘルスチェックによる切替、ARC のルーティングコントロール）を使う（[AWS の設計指針](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_withstand_component_failures_avoid_control_plane.html)） |
 | 推奨 | ネット配信の縮退 | CloudFront のオリジンを東京と大阪の2つにする。両方が使えない場合は、別リージョンに置いた案内ページを返す（[カスタムエラーページ](https://aws.amazon.com/blogs/networking-and-content-delivery/improve-your-website-availability-with-amazon-cloudfront/)）。災害情報は、地上波・ラジオを一次の手段とする |
 | 推奨 | 設定・素材の複製 | 送出ソフトの設定、運行データ、重要な素材は、S3 のリージョン間レプリケーションと局内のコピーの両方に持つ |
+
+**AWS Outposts は、局内の予備送出の置き場所として使える可能性があります。** 局舎またはデータセンターに Outposts を置き、クラウドと同じパートナーの送出ソフトを EC2 で動かす案です。通常時と障害時で同じソフト・同じ運用になり、切替の訓練もしやすくなります。確認できた点は次のとおりです。
+- 東京リージョンでは Outposts と EC2 などが提供されています。大阪は Outposts 本体は提供で、Outposts サーバーと EBS on Outposts は提供予定です（2026-12時点、AWS Knowledge で確認）。
+- Outposts 上で動かせるのは EC2、ECS、EKS などの汎用の計算資源です（[リソース一覧](https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html)）。MediaConnect や MediaLive などの Media 系は動かせません。映像の受信と切替の MediaConnect はリージョン側に残ります。
+- 第2世代のラックで LocalBoot（ローカルのインスタンスストアから起動）を使うと、リージョンとの接続が切れても、動いている EC2 が最大30日動き続ける設計です（[ワークロード継続性](https://docs.aws.amazon.com/outposts/latest/network-userguide/workload-continuity.html)。保証ではなく運用上の指針）。接続が切れている間はインスタンスの作成や変更ができません。
+- AWS の障害時の予備にするには、局内から Outposts へ直接映像を渡す経路と、局内の装置による切替判断が別に必要です。
+- 未確認: 局舎やデータセンターの設置条件（電力・冷却・ネットワーク）、費用、納期、パートナーの送出ソフトが Outposts 上で動作確認されているか。
 
 **VPC Multipath Resilience は、今は使えません。** リージョン間の通信を物理的に別の経路へ複製して、パケット欠損や経路切替の遅れを防ぐ機能です。VPC のリージョン間ピアリング、Transit Gateway のリージョン間ピアリング、Cloud WAN のリージョン間通信が対象で、リージョン間の通信に99.999%の可用性 SLA がつきます（[発表](https://aws.amazon.com/about-aws/whats-new/2026/11/vpc-tgw-cloudwan-99999-sla/)、[機能ページ](https://aws.amazon.com/vpc/features/vpc-multipath-resilience/)）。ただし、提供は米国東部（バージニア北部・オハイオ）、米国西部（北カリフォルニア・オレゴン）、欧州（アイルランド）で、東京・大阪では提供されていません（2026-12時点）。東京と大阪の間の通信には使えないため、提供が始まった時点で、SOL-03 の東京・大阪間（素材のレプリケーション、待機系への番組の受け渡し）に使えるかを評価します。この機能が守るのはリージョン間のバックボーンの通信です。サービスやリージョンそのものの障害と、局舎と AWS の間の回線（Direct Connect）は対象外なので、上の表の備えは別に必要です。
 

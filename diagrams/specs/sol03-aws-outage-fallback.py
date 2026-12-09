@@ -15,7 +15,7 @@ d.node("playout-tokyo", "ec2", "EC2 送出（東京）", "通常時の送出", c
 d.node("router-osaka", "elemental_mediaconnect", "MediaConnect", "待機系の受信", col=2, row=2, scope="region:osaka")
 d.node("playout-osaka", "ec2", "EC2 送出（大阪）", "東京の障害時に起動", col=3, row=2, scope="vpc:osaka:playout")
 d.node("direct-connect", "direct_connect", "Direct Connect", "VPN を予備回線に", col=4, row=0, scope="global")
-d.node("standby", "servers", "局内の予備送出", "既存の送出系を残す", col=5, row=1, scope="right")
+d.node("standby", "servers", "局内の予備送出", "既存設備または Outposts", col=5, row=1, scope="right")
 d.node("switcher", "servers", "割込み・切替装置", "局内で入力断を検知", col=6, row=1, scope="right")
 d.node("tower", "office_building", "親局送信所", col=7, row=1, scope="right")
 
@@ -30,7 +30,8 @@ d.edge("switcher", "tower", "既存回線")
 d.note([
     "目的: AWS のサービスやリージョンが止まっても、放送を止めない最低限の備えを置く。",
     "設計判断: 切替の判断は AWS の外（局内の装置）に置く。AWS の管理 API や AWS 内の監視が使えない状況でも切り替わるようにするため。移行が済むまで、局内の既存送出系は予備として残す。",
-    "要確認: 局内の予備を残す範囲と期間、切替までの許容時間（未測定）、大阪の待機系を常時動かすか障害時に起動するか。",
+    "選択肢: 局内の予備は既存設備のまま残すか、局舎・データセンターに Outposts を置いて同じ送出ソフトを動かす。Outposts では MediaConnect などの Media 系は動かせず、EC2 のみ。",
+    "要確認: 局内の予備を残す範囲と期間、Outposts の設置条件・費用と、送出ソフトの Outposts 対応、切替までの許容時間（未測定）、大阪の待機系を常時動かすか障害時に起動するか。",
     "対応: SOL-03, SOL-01（課題 J-1, A-1, C-1） / 更新: 2026-12-08",
 ])
 d.write("docs/sol03-aws-outage-fallback.drawio")
