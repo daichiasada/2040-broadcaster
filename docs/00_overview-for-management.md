@@ -10,7 +10,7 @@
 |---|---|---|
 | 設備の更新費 | マスター・送出設備を系列・ブロックで共同利用し、更新費を按分する（C-1、SOL-01）。移行は段階的に行い、全面展開は2035年度以降の案（[03 の段階案](03_aws-solutions.md#着手の順序2040年に向けた段階案)） | 既存の送出系は、移行が済むまで予備として残す |
 | 運用の人数 | アカウント分離、監視、アラームの一次調査、復旧用の複製を自動化し、少人数でも回るようにする（SOL-14） | 運用担当が最終判断をする。AI は一次調査まで |
-| 放送事故のリスク | 受信・送出・配信を現用・予備の2系統にし、黒画面・無音などを検知する（[図](04_architecture.md#sol01-redundancy-monitoring)）。緊急地震速報・緊急警報放送の割込み・時報・緊急時の切替は局内に残す（[図](04_architecture.md#sol01-emergency-path)） | 送信所までの既存回線（STL/TTL）。Direct Connect でその起点まで戻す（[図](04_architecture.md#sol01-cloud-master-switching)） |
+| 放送事故のリスク | 受信・送出・配信を現用・予備の2系統にし、黒画面・無音などを検知する（[図](04_architecture.md#sol01-redundancy-monitoring)）。緊急地震速報・緊急警報放送の割込み・時報・緊急時の切替は局内に残す（[図](04_architecture.md#sol01-emergency-path)）。AWS が止まった場合は、局内の装置が局内の予備送出へ切り替える（[図](04_architecture.md#sol03-aws-outage-fallback)） | 送信所までの既存回線（STL/TTL）。Direct Connect でその起点まで戻す（[図](04_architecture.md#sol01-cloud-master-switching)） |
 | 配信の収益 | 同時・見逃し配信での広告差込（SOL-07）、AI クローラーへの課金（SOL-12）、短尺クリップ・地域チャンネル（SOL-13）が増える | 編成、営業、ローカル枠、ローカル CM の差替は各局が決める |
 
 ## 2. 共同で負担するものと、局に残すもの
