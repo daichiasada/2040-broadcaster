@@ -1,0 +1,14 @@
+# Local tool cache for diagram rendering (Graphviz, fonts, AWS icon package, venv)
+.tools/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Kiro workflow run artifacts (per-run scratch output)
+.kiro/workflow-output/
+.kiro/workflow-runs/
+
+# OS
+.DS_Store

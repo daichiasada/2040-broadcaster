@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
+  <!-- Broadcast transmitter / relay station icon (original artwork for this repository, CC0). -->
+  <g fill="none" stroke="#232F3E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="18" r="3"/>
+    <path d="M32 21 L22 59 M32 21 L42 59"/>
+    <path d="M28.2 35.5 L35.8 35.5 M25.6 45.5 L38.4 45.5 M23.4 54 L40.6 54"/>
+    <path d="M28.2 35.5 L38.4 45.5 M35.8 35.5 L25.6 45.5 M25.6 45.5 L40.6 54 M38.4 45.5 L23.4 54"/>
+    <path d="M24 10 A11.31 11.31 0 0 0 24 26"/>
+    <path d="M40 10 A11.31 11.31 0 0 1 40 26"/>
+    <path d="M19.27 5.27 A18 18 0 0 0 19.27 30.73"/>
+    <path d="M44.73 5.27 A18 18 0 0 1 44.73 30.73"/>
+  </g>
+</svg>

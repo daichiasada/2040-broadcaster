@@ -1,0 +1,93 @@
+{
+  "name": "policy-to-aws-architecture",
+  "description": "政策・会議資料から課題を抽出し、AWSソリューション一覧（レビューつき）と日本語の構成図を作り、整合性を検証する。AWS環境の構築・費用見積もりは行わない。",
+  "inputs": {
+    "sources": "prompt",
+    "scope": "prompt",
+    "repo_dir": "string",
+    "output_dir": "string"
+  },
+  "steps": [
+    {
+      "type": "step",
+      "id": "extract-issues",
+      "agent": "wf-planner",
+      "artifacts": {
+        "issues": "{{output_dir}}/02_issues.md"
+      },
+      "prompt": "Read {{repo_dir}}/.kiro/skills/policy-to-aws-solutions/SKILL.md (steps 0 to 2) and {{repo_dir}}/.kiro/skills/policy-to-aws-solutions/references/issue-extraction.md, and follow them.\n\nInput documents:\n{{sources}}\n\nScope and assumptions:\n{{scope}}\n\nRead every input document completely, including tables and highlighted text in slide images. Write the issue list to {{output_dir}}/02_issues.md in Japanese, based on {{repo_dir}}/.kiro/skills/policy-to-aws-solutions/assets/issues-template.md. Cite printed slide numbers. Put policy-only matters in the X section. Do not create or edit any other file and do not commit. If an input document cannot be read, call send_message with severity warning and say which one. Finish with send_message severity success and the number of issues and X items."
+    },
+    {
+      "type": "repeat",
+      "id": "solution-loop",
+      "maxIterations": 3,
+      "onMaxIterations": "pause",
+      "stopCondition": {
+        "fileCheck": {
+          "path": "{{output_dir}}/solution-review.json",
+          "jsonPath": "verdict",
+          "value": "APPROVED"
+        }
+      },
+      "steps": [
+        {
+          "type": "step",
+          "id": "design-solutions",
+          "agent": "wf-design",
+          "artifacts": {
+            "solutions": "{{output_dir}}/03_aws-solutions.md"
+          },
+          "prompt": "Read {{repo_dir}}/.kiro/skills/policy-to-aws-solutions/SKILL.md (steps 1, 3 and 4) and these references in the same skill: references/solution-mapping.md, references/lifecycle-watchlist.md, references/mcp-setup.md, and references/broadcast-catalog.md when the documents are about broadcasting.\n\nIssues: {{artifacts.issues}}\nScope and assumptions:\n{{scope}}\n\nIf {{output_dir}}/solution-review.json exists, fix every finding marked 要修正 first. Verify regional availability, lifecycle status and new features with the AWS Knowledge MCP Server tools (aws___get_regional_availability, aws___search_documentation, aws___read_documentation, aws___retrieve_skill); if those tools are not available, run python3 {{repo_dir}}/.kiro/skills/policy-to-aws-solutions/scripts/aws_knowledge.py instead. Do not rely on memory for service names, features or Regions.\n\nWrite {{output_dir}}/03_aws-solutions.md in Japanese, based on {{repo_dir}}/.kiro/skills/policy-to-aws-solutions/assets/solutions-template.md. Every issue ID must appear in the mapping table. Link each architecture diagram as 04_architecture.md#<diagram-name> (the diagram step creates them later). Do not create AWS resources, do not edit other files, and do not commit. Finish with send_message severity success and the list of solution IDs."
+        },
+        {
+          "type": "step",
+          "id": "review-solutions",
+          "agent": "wf-design-reviewer",
+          "artifacts": {
+            "solution_review": "{{output_dir}}/solution-review.json"
+          },
+          "prompt": "Review {{artifacts.solutions}} against {{artifacts.issues}} using the checklist in the section 'レビューの観点' of {{repo_dir}}/.kiro/skills/policy-to-aws-solutions/references/solution-mapping.md. Also check the services against {{repo_dir}}/.kiro/skills/policy-to-aws-solutions/references/lifecycle-watchlist.md. Do not edit the documents. Write {{output_dir}}/solution-review.json in the format shown in that section, with verdict APPROVED only when no finding is marked 要修正; otherwise REVISE. Finish with send_message severity success and the verdict."
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "id": "draw-diagrams",
+      "agent": "wf-coder",
+      "artifacts": {
+        "architecture": "{{output_dir}}/04_architecture.md"
+      },
+      "prompt": "Read {{repo_dir}}/.kiro/steering/drawio-aws-architecture.md and {{repo_dir}}/.kiro/skills/aws-architecture-diagram/SKILL.md, and follow them. The draw.io builder, checker and PNG renderer are in {{repo_dir}}/.kiro/skills/aws-architecture-diagram/scripts/ (see UPSTREAM.md) and {{repo_dir}}/diagrams/build.sh; use {{repo_dir}}/diagrams/specs/*.py as examples.\n\n1. From {{artifacts.solutions}}, write one overview diagram and one or more diagrams per solution as Python specs in {{output_dir}}/diagrams/specs/ (kebab-case names). Split a diagram when it would exceed the steering limits.\n2. Build with: bash {{repo_dir}}/diagrams/build.sh (writes {{output_dir}}/docs/*.drawio and docs/img/*.png, and runs the steering checker and the draw.io validator). Fix every error.\n3. Open every PNG and check it visually against the steering. Fix and rebuild until each image passes.\n4. Write {{output_dir}}/04_architecture.md in Japanese: a table of diagrams, then for each diagram the embedded image (relative path img/<name>.png), a link to the .drawio file, a numbered explanation of the flow, and the issue IDs it addresses. Mention every solution ID at least once. Update the diagram column links in {{artifacts.solutions}} to point to these diagrams.\n\nDo not create AWS resources. Do not commit or push. Finish with send_message severity success and the list of .drawio and PNG files."
+    },
+    {
+      "type": "repeat",
+      "id": "validate-loop",
+      "maxIterations": 3,
+      "onMaxIterations": "pause",
+      "stopCondition": {
+        "fileCheck": {
+          "path": "{{output_dir}}/validation.json",
+          "jsonPath": "verdict",
+          "value": "PASS"
+        }
+      },
+      "steps": [
+        {
+          "type": "step",
+          "id": "validate",
+          "agent": "wf-coder",
+          "artifacts": {
+            "validation": "{{output_dir}}/validation.json"
+          },
+          "prompt": "Run:\npython3 {{repo_dir}}/.kiro/skills/policy-to-aws-solutions/scripts/check_traceability.py --issues {{artifacts.issues}} --solutions {{artifacts.solutions}} --architecture {{artifacts.architecture}} --json {{output_dir}}/validation.json\n\nIf the verdict is FAIL, fix only the reported problems in the documents or diagram scripts (re-render diagrams if you change them), then run the same command again so that {{output_dir}}/validation.json shows the final result. Never edit the checker or relax its options. Do not commit. Finish with send_message severity success and the final verdict with the stats."
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "id": "report",
+      "agent": "wf-planner",
+      "prompt": "READ-ONLY. Read {{artifacts.issues}}, {{artifacts.solutions}}, {{artifacts.architecture}} and {{artifacts.validation}}. Reply in Japanese with a short report: the files produced, the number of issues and solutions, how facts were verified (tool names and the check date), and the items that still need confirmation (for example legal or technical standards, partner products, pricing). Do not edit files. Finish with send_message severity success."
+    }
+  ]
+}
