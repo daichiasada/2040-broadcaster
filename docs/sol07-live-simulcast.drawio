@@ -1,6 +1,6 @@
 <mxfile host="Electron" version="29.6.1">
   <diagram name="sol07-live-simulcast" id="sol07-live-simulcast">
-    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1337" pageHeight="670" math="0" shadow="0">
+    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1337" pageHeight="690" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -92,7 +92,7 @@
         <mxCell id="edge-medialive-to-mediapackage" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=light-dark(#545B64,#D4D4D4);strokeWidth=2;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="medialive" target="mediapackage" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge-medialive-to-mediapackage-label" value="符号化映像" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;labelBackgroundColor=default;whiteSpace=nowrap;" connectable="0" vertex="1" parent="edge-medialive-to-mediapackage">
+        <mxCell id="edge-medialive-to-mediapackage-label" value="映像・CM合図" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;labelBackgroundColor=default;whiteSpace=nowrap;" connectable="0" vertex="1" parent="edge-medialive-to-mediapackage">
           <mxGeometry relative="1" x="0" y="0" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
@@ -132,8 +132,8 @@
         <mxCell id="notes-separator" value="" style="line;strokeWidth=1;html=1;strokeColor=#CCCCCC;fontFamily=Helvetica;" parent="1" vertex="1">
           <mxGeometry x="50" y="510" width="1237" height="10" as="geometry" />
         </mxCell>
-        <mxCell id="notes-text" value="目的: 報道番組の同時配信から始め、権利処理が整った番組から順に全番組へ広げる。&lt;br&gt;設計判断: 暗号化と広告の差し込みをサーバー側で行い、アプリ側の実装差を小さくする。&lt;br&gt;対応: SOL-07（課題 E-1, E-4, E-6, J-2） / 更新: 2026-12-08" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
-          <mxGeometry x="50" y="522" width="1237" height="58" as="geometry" />
+        <mxCell id="notes-text" value="目的: 報道番組の同時配信から始め、権利処理が整った番組から順に全番組へ広げる。&lt;br&gt;設計判断: 暗号化と広告の差し込みをサーバー側で行い、アプリ側の実装差を小さくする。広告の差し込みは、運行データから作る CM 区間の合図（SCTE-35）が MediaLive から MediaTailor まで届くことが条件になる。&lt;br&gt;要確認: 放送の ARIB 字幕を配信用の字幕形式（WebVTT など）に変換できるか。MediaLive は ARIB 字幕を入力・出力で扱えるが、配信用への変換は実機で確認する。&lt;br&gt;対応: SOL-07（課題 E-1, E-4, E-6, J-2） / 更新: 2026-12-08" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="50" y="522" width="1237" height="74" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

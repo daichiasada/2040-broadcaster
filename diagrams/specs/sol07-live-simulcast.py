@@ -19,14 +19,15 @@ d.node("viewers", "mobile_client", "視聴者", "TVer・自社アプリ", col=6,
 
 d.edge("station", "mediaconnect", "SRT")
 d.edge("mediaconnect", "medialive", "SRT")
-d.edge("medialive", "mediapackage", "符号化映像")
+d.edge("medialive", "mediapackage", "映像・CM合図")
 d.edge("mediapackage", "mediatailor", "HLS / DASH")
 d.edge("mediatailor", "cloudfront", "広告入り映像")
 d.edge("cloudfront", "viewers", "HTTPS")
 d.edge("waf", "cloudfront", "保護", style="dotted")
 d.note([
     "目的: 報道番組の同時配信から始め、権利処理が整った番組から順に全番組へ広げる。",
-    "設計判断: 暗号化と広告の差し込みをサーバー側で行い、アプリ側の実装差を小さくする。",
+    "設計判断: 暗号化と広告の差し込みをサーバー側で行い、アプリ側の実装差を小さくする。広告の差し込みは、運行データから作る CM 区間の合図（SCTE-35）が MediaLive から MediaTailor まで届くことが条件になる。",
+    "要確認: 放送の ARIB 字幕を配信用の字幕形式（WebVTT など）に変換できるか。MediaLive は ARIB 字幕を入力・出力で扱えるが、配信用への変換は実機で確認する。",
     "対応: SOL-07（課題 E-1, E-4, E-6, J-2） / 更新: 2026-12-08",
 ])
 d.write("docs/sol07-live-simulcast.drawio")
